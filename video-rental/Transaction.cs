@@ -4,11 +4,11 @@
 {
     internal class Transaction
     {
-        private int transactionID;
-        private int customerID;
-        private int inventoryItemID;
-        private DateTime dateCheckedOut;
-        private DateTime dateDue;
+        public int transactionID;
+        public int customerID;
+        public int inventoryItemID;
+        public DateTime dateCheckedOut;
+        public DateTime dateDue;
         public int TransactionID
         {
             get { return transactionID; }
