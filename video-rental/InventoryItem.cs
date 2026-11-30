@@ -65,13 +65,13 @@ namespace video_rental {
 
 
 
-        public int ID { get { return id }; set { id = value }; }
-		public string Title { get { return title }; set { title = value }; }
-		public int MediaID { get { return mediaID }; set { mediaID = value }; } // ID for the item in the Movies/BoxSets/VideoGames table
-        public int Year { get { return year }; set { year = value }; }
-        public int AvailableCopies { get { return availableCopies }; set { availableCopies = value }; }
-        public int TotalCopies { get { return totalCopies }; set { totalCopies = value }; }
-        public MediaType Type { get { return type }; set { type = value }; }
+        public int ID { get { return id; } set { id = value; } }
+		public string Title { get { return title; } set { title = value; } }
+		public int MediaID { get { return mediaID; } set { mediaID = value; } } // ID for the item in the Movies/BoxSets/VideoGames table
+        public int Year { get { return year; } set { year = value; } }
+        public int AvailableCopies { get { return availableCopies; } set { availableCopies = value; } }
+        public int TotalCopies { get { return totalCopies; } set { totalCopies = value; } }
+        public MediaType Type { get { return type; } set { type = value; } }
 
 
     }
