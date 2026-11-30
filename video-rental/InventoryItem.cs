@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace video_rental {
@@ -53,17 +54,24 @@ namespace video_rental {
 			TotalCopies
 
 		 */
+
         private int id = -1;
 		private string title = "";
 		private int mediaID = -1;
-        
-		public int ID { get; set; }
-		public string Title { get; set; }
-		public int Year { get; set; }
-		public int AvailableCopies { get; set; }
-		public int TotalCopies { get; set; }
-		public MediaType Type { get; }
-		public int MediaID { get; set; } // ID for the item in the Movies/BoxSets/VideoGames table
+        private int year = -1;
+        private int availableCopies = -1;
+		private int totalCopies = -1;
+        private MediaType type = MediaType.Movie;
+
+
+
+        public int ID { get { return id }; set { id = value }; }
+		public string Title { get { return title }; set { title = value }; }
+		public int MediaID { get { return mediaID }; set { mediaID = value }; } // ID for the item in the Movies/BoxSets/VideoGames table
+        public int Year { get { return year }; set { year = value }; }
+        public int AvailableCopies { get { return availableCopies }; set { availableCopies = value }; }
+        public int TotalCopies { get { return totalCopies }; set { totalCopies = value }; }
+        public MediaType Type { get { return type }; set { type = value }; }
 
 
     }
