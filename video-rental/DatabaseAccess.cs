@@ -127,6 +127,44 @@ namespace video_rental {
                 MessageBox.Show("Failed to add movie to database.\t" + ex.Message);
             }
         }
+        public List<Movie> ListMovies()
+        { // Return the entire list of movies
+            List<Movie> movies = new List<Movie>();
+
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = ("SELECT * FROM Movies;");
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Movie mov = new Movie();
+
+                            mov.ID = reader.GetInt32(0);
+                            mov.Title = reader.GetString(1);
+                            mov.Length = reader.GetDouble(2);
+                            mov.ReleaseYear = reader.GetInt32(3);
+                            mov.Rating = reader.GetChar(4);
+                            mov.Format = reader.GetString(5);
+                            mov.AvailableCopies = reader.GetInt32(6);
+                            mov.TotalCopies = reader.GetInt32(7);
+
+                            movies.Add(mov);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to retrieve movie from database.\t" + ex.Message);
+            }
+
+            return movies;
+        }
         public Movie GetMovie(int id) { // get movie from its ID on the Movies table
             Movie mov = new Movie();
 

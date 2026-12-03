@@ -22,20 +22,22 @@
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             lblTitle1 = new Label();
             lblTitle2 = new Label();
             gbxMovies = new GroupBox();
+            lbxMovies = new ListBox();
             gbxBoxSets = new GroupBox();
+            lbxBoxSets = new ListBox();
             gbxVideoGames = new GroupBox();
+            lbxVideoGames = new ListBox();
             button1 = new Button();
             tabControl1 = new TabControl();
             tabBrowse = new TabPage();
             tabCart = new TabPage();
             tabAccount = new TabPage();
-            lbxMovies = new ListBox();
-            lbxBoxSets = new ListBox();
-            lbxVideoGames = new ListBox();
+            PlaceholderButton = new Button();
             gbxMovies.SuspendLayout();
             gbxBoxSets.SuspendLayout();
             gbxVideoGames.SuspendLayout();
@@ -78,6 +80,17 @@
             gbxMovies.TabStop = false;
             gbxMovies.Text = "Movies";
             // 
+            // lbxMovies
+            // 
+            lbxMovies.BackColor = Color.CornflowerBlue;
+            lbxMovies.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbxMovies.FormattingEnabled = true;
+            lbxMovies.Location = new Point(6, 28);
+            lbxMovies.Name = "lbxMovies";
+            lbxMovies.Size = new Size(238, 361);
+            lbxMovies.TabIndex = 0;
+            lbxMovies.SelectedIndexChanged += lbxMovies_SelectedIndexChanged;
+            // 
             // gbxBoxSets
             // 
             gbxBoxSets.BackColor = Color.LightCoral;
@@ -91,6 +104,16 @@
             gbxBoxSets.TabStop = false;
             gbxBoxSets.Text = "TV";
             // 
+            // lbxBoxSets
+            // 
+            lbxBoxSets.BackColor = Color.LightCoral;
+            lbxBoxSets.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbxBoxSets.FormattingEnabled = true;
+            lbxBoxSets.Location = new Point(6, 28);
+            lbxBoxSets.Name = "lbxBoxSets";
+            lbxBoxSets.Size = new Size(238, 361);
+            lbxBoxSets.TabIndex = 1;
+            // 
             // gbxVideoGames
             // 
             gbxVideoGames.BackColor = Color.LightGreen;
@@ -103,6 +126,16 @@
             gbxVideoGames.TabIndex = 4;
             gbxVideoGames.TabStop = false;
             gbxVideoGames.Text = "Video Games";
+            // 
+            // lbxVideoGames
+            // 
+            lbxVideoGames.BackColor = Color.LightGreen;
+            lbxVideoGames.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbxVideoGames.FormattingEnabled = true;
+            lbxVideoGames.Location = new Point(6, 28);
+            lbxVideoGames.Name = "lbxVideoGames";
+            lbxVideoGames.Size = new Size(238, 361);
+            lbxVideoGames.TabIndex = 1;
             // 
             // button1
             // 
@@ -158,35 +191,15 @@
             tabAccount.TabIndex = 2;
             tabAccount.Text = "My Account";
             // 
-            // lbxMovies
+            // PlaceholderButton
             // 
-            lbxMovies.BackColor = Color.CornflowerBlue;
-            lbxMovies.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbxMovies.FormattingEnabled = true;
-            lbxMovies.Location = new Point(6, 28);
-            lbxMovies.Name = "lbxMovies";
-            lbxMovies.Size = new Size(238, 361);
-            lbxMovies.TabIndex = 0;
-            // 
-            // lbxBoxSets
-            // 
-            lbxBoxSets.BackColor = Color.LightCoral;
-            lbxBoxSets.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbxBoxSets.FormattingEnabled = true;
-            lbxBoxSets.Location = new Point(6, 28);
-            lbxBoxSets.Name = "lbxBoxSets";
-            lbxBoxSets.Size = new Size(238, 361);
-            lbxBoxSets.TabIndex = 1;
-            // 
-            // lbxVideoGames
-            // 
-            lbxVideoGames.BackColor = Color.LightGreen;
-            lbxVideoGames.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbxVideoGames.FormattingEnabled = true;
-            lbxVideoGames.Location = new Point(6, 28);
-            lbxVideoGames.Name = "lbxVideoGames";
-            lbxVideoGames.Size = new Size(238, 361);
-            lbxVideoGames.TabIndex = 1;
+            PlaceholderButton.Location = new Point(668, 33);
+            PlaceholderButton.Name = "PlaceholderButton";
+            PlaceholderButton.Size = new Size(119, 23);
+            PlaceholderButton.TabIndex = 7;
+            PlaceholderButton.Text = "Open Admin";
+            PlaceholderButton.UseVisualStyleBackColor = true;
+            PlaceholderButton.Click += button2_Click;
             // 
             // Form1
             // 
@@ -194,6 +207,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.HotTrack;
             ClientSize = new Size(806, 511);
+            Controls.Add(PlaceholderButton);
             Controls.Add(tabControl1);
             Controls.Add(button1);
             Controls.Add(lblTitle2);
@@ -224,5 +238,6 @@
         private ListBox lbxMovies;
         private ListBox lbxBoxSets;
         private ListBox lbxVideoGames;
+        private Button PlaceholderButton;
     }
 }
