@@ -11,11 +11,17 @@ namespace video_rental
 
     public partial class Form2 : Form
     {
-        DatabaseAccess dbAccess = new DatabaseAccess();
-        Form1 register;
-        public Form2(Form1 register)
+        private DatabaseAccess? dbAccess;
+        private DatabaseAccess DbAccess => dbAccess ??= new DatabaseAccess();
+        Form1? register;
+
+        public Form2()
         {
             InitializeComponent();
+        }
+
+        public Form2(Form1 register) : this()
+        {
             this.register = register;
         }
 
@@ -25,7 +31,7 @@ namespace video_rental
             movie.Title = tbxTitle.Text;
             int.TryParse(tbxTotalCopies.Text, out int totalCopies);
             movie.TotalCopies = totalCopies;
-            dbAccess.AddMovie(movie);
+            DbAccess.AddMovie(movie);
         }
 
         private void btnAddShow_Click(object sender, EventArgs e)
@@ -34,7 +40,7 @@ namespace video_rental
             boxset.Title = tbxTitle.Text;
             int.TryParse(tbxTotalCopies.Text, out int totalCopies);
             boxset.TotalCopies = totalCopies;
-            dbAccess.AddBoxSet(boxset);
+            DbAccess.AddBoxSet(boxset);
         }
 
         private void btnAddGame_Click(object sender, EventArgs e)
@@ -43,7 +49,7 @@ namespace video_rental
             game.Title = tbxTitle.Text;
             int.TryParse(tbxTotalCopies.Text, out int totalCopies);
             game.TotalCopies = totalCopies;
-            dbAccess.AddVideoGame(game);
+            DbAccess.AddVideoGame(game);
         }
 
         private void tbxTitle_TextChanged(object sender, EventArgs e)
