@@ -301,6 +301,33 @@ namespace video_rental {
 
             return box;
         }
+        public List<BoxSet> ListBoxSets()
+        {
+            List<BoxSet> boxSets = new List<BoxSet>();
+
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = "SELECT Title FROM BoxSets ORDER BY Title;";
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            boxSets.Add(new BoxSet { Title = reader.GetString(0) });
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("couldnt get box sets from database. " + ex.Message);
+            }
+
+            return boxSets;
+        }
         public BoxSet GetBoxSetByItem(int itemID) { // get box set from its Inventory ID
             // get BoxSets ID from Inventory item
             int boxsetID = -1;
@@ -406,6 +433,33 @@ namespace video_rental {
             }
 
             return game;
+        }
+        public List<VideoGame> ListVideoGames()
+        {
+            List<VideoGame> games = new List<VideoGame>();
+
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = "SELECT Title FROM VideoGames ORDER BY Title;";
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            games.Add(new VideoGame { Title = reader.GetString(0) });
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to retrieve video games from database.\t" + ex.Message);
+            }
+
+            return games;
         }
         public VideoGame GetVideoGameByItem(int itemID) { // get video game from its Inventory ID
             // get VideoGames ID from Inventory item
