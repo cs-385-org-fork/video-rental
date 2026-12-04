@@ -54,13 +54,13 @@ namespace video_rental {
                     command.CommandText = (" CREATE TABLE IF NOT EXISTS Inventory( ID INTEGER PRIMARY KEY AUTOINCREMENT, MediaType INTEGER NOT NULL, MediaID INTEGER NOT NULL, Title TEXT NOT NULL ); "); // MediaType: 0 = Movie, 1 = BoxSet, 2 = VideoGame. MediaID is the ID for the item in the Movies/BoxSets/VideoGames table
                     command.ExecuteNonQuery();
 
-                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Movies( ID INTEGER PRIMARY KEY AUTOINCREMENT, FOREIGN KEY (ItemID) REFERENCES Inventory(ID), Title TEXT NOT NULL, Length DOUBLE, Year INTEGER, MPARating CHAR, Format TEXT, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Movies( ID INTEGER PRIMARY KEY AUTOINCREMENT, ItemID INTEGER, Title TEXT NOT NULL, Length DOUBLE, Year INTEGER, MPARating CHAR, Format TEXT, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
                     command.ExecuteNonQuery();
 
-                    command.CommandText = (" CREATE TABLE IF NOT EXISTS BoxSets( ID INTEGER PRIMARY KEY AUTOINCREMENT, FOREIGN KEY (ItemID) REFERENCES Inventory(ID), Title TEXT NOT NULL, Seasons TEXT, Year INTEGER, MPARating CHAR, Format TEXT, DiscsIncluded INTEGER NOT NULL, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS BoxSets( ID INTEGER PRIMARY KEY AUTOINCREMENT, ItemID INTEGER, Title TEXT NOT NULL, Seasons TEXT, Year INTEGER, MPARating CHAR, Format TEXT, DiscsIncluded INTEGER NOT NULL, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
                     command.ExecuteNonQuery();
 
-                    command.CommandText = (" CREATE TABLE IF NOT EXISTS VideoGames( ID INTEGER PRIMARY KEY AUTOINCREMENT, FOREIGN KEY (ItemID) REFERENCES Inventory(ID), Title TEXT NOT NULL, Year Integer, ESRBRating CHAR, Platform TEXT, MultiplayerInfo TEXT, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS VideoGames( ID INTEGER PRIMARY KEY AUTOINCREMENT, ItemID INTEGER, Title TEXT NOT NULL, Year INTEGER, ESRBRating CHAR, Platform TEXT, MultiplayerInfo TEXT, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
                     command.ExecuteNonQuery();
                 }
             }
