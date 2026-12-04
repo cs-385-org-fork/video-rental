@@ -62,6 +62,9 @@ namespace video_rental {
 
                     command.CommandText = (" CREATE TABLE IF NOT EXISTS VideoGames( ID INTEGER PRIMARY KEY AUTOINCREMENT, ItemID INTEGER, Title TEXT NOT NULL, Year INTEGER, ESRBRating CHAR, Platform TEXT, MultiplayerInfo TEXT, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
                     command.ExecuteNonQuery();
+
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Users( ID INTEGER PRIMARY KEY AUTOINCREMENT, UserName TEXT NOT NULL, Pword TEXT, Administrator BOOL NOT NULL, Name TEXT  ); "); // may need to add more later
+                    command.ExecuteNonQuery();
                 }
             }
             catch (Exception ex) {
