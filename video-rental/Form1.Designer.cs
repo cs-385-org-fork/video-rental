@@ -44,8 +44,6 @@
             lbxCurrentlyCheckedOut = new ListBox();
             lbxPrevCheckedOut = new ListBox();
             lblPrevCheckedOut = new Label();
-            btnLogIn = new Button();
-            btnCreateAccount = new Button();
             gbxMovies.SuspendLayout();
             gbxBoxSets.SuspendLayout();
             gbxVideoGames.SuspendLayout();
@@ -193,8 +191,6 @@
             // tabAccount
             // 
             tabAccount.BackColor = SystemColors.HotTrack;
-            tabAccount.Controls.Add(btnCreateAccount);
-            tabAccount.Controls.Add(btnLogIn);
             tabAccount.Controls.Add(lblPrevCheckedOut);
             tabAccount.Controls.Add(lbxPrevCheckedOut);
             tabAccount.Controls.Add(lbxCurrentlyCheckedOut);
@@ -208,6 +204,7 @@
             tabAccount.Size = new Size(774, 412);
             tabAccount.TabIndex = 2;
             tabAccount.Text = "My Account";
+            tabAccount.Enter += tabAccount_Enter;
             // 
             // lblUserFullName
             // 
@@ -291,26 +288,6 @@
             lblPrevCheckedOut.TabIndex = 6;
             lblPrevCheckedOut.Text = "Previously Checked Out";
             // 
-            // btnLogIn
-            // 
-            btnLogIn.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogIn.Location = new Point(312, 151);
-            btnLogIn.Name = "btnLogIn";
-            btnLogIn.Size = new Size(150, 50);
-            btnLogIn.TabIndex = 7;
-            btnLogIn.Text = "Log In";
-            btnLogIn.UseVisualStyleBackColor = true;
-            // 
-            // btnCreateAccount
-            // 
-            btnCreateAccount.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCreateAccount.Location = new Point(312, 207);
-            btnCreateAccount.Name = "btnCreateAccount";
-            btnCreateAccount.Size = new Size(150, 50);
-            btnCreateAccount.TabIndex = 8;
-            btnCreateAccount.Text = "Create Account";
-            btnCreateAccount.UseVisualStyleBackColor = true;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -358,7 +335,5 @@
         private ListBox lbxPrevCheckedOut;
         private ListBox lbxCurrentlyCheckedOut;
         private Label lblPrevCheckedOut;
-        private Button btnLogIn;
-        private Button btnCreateAccount;
     }
 }
