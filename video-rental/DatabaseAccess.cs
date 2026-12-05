@@ -422,7 +422,7 @@ namespace video_rental {
                             game.ID = reader.GetInt32(0);
                             game.Title = reader.GetString(1);
                             game.ReleaseYear = reader.GetInt32(2);
-                            game.Rating = reader.GetChar(3);
+                            game.Rating = reader.GetString(3);
                             game.Platform = reader.GetString(4);
                             game.MultiplayerInfo = reader.GetString(5);
                             game.AvailableCopies = reader.GetInt32(6);
