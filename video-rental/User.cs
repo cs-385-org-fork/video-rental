@@ -8,8 +8,8 @@ namespace video_rental {
         public int ID { get; set; }
         public string UserName { get; set; }
         public string Pword { get; set; }
-        public bool Admin { get; set }
-        public string Name { get; set }
+        public bool Admin { get; set; }
+        public string Name { get; set; }
 
         public User() { // default constructor
             ID = -1;

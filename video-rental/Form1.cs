@@ -1,6 +1,7 @@
 namespace video_rental {
     public partial class Form1 : Form {
         DatabaseAccess dbAccess = new DatabaseAccess();
+        int currentUser = -1; // ID of the current user, -1 means user isn't logged in
 
         public Form1() {
             dbAccess.InitializeDatabase();
@@ -8,7 +9,6 @@ namespace video_rental {
             List<Movie> showList = dbAccess.ListMovies();
             List<Movie> gameList = dbAccess.ListMovies();
 
-            int currentUser = -1; // ID of the current user, -1 means user isn't logged in
 
             foreach (var item in movieList) {
                 lbxMovies.Items.Add(item);
@@ -30,8 +30,8 @@ namespace video_rental {
         }
 
         private void tabAccount_Enter(object sender, EventArgs e) {
-            if () {
-
+            if (currentUser == -1) {
+                (new Login()).Show();
             }
         }
 
