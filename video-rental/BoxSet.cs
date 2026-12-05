@@ -1,9 +1,4 @@
-﻿using SQLitePCL;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace video_rental
+﻿namespace video_rental
 {
     internal class BoxSet : InventoryItem
     {
@@ -12,8 +7,6 @@ namespace video_rental
         public int releaseYear;
         public string format;
         public string seasons; //String so you can input as 1, 1-4, 2-3, etc. No math is done with it anyways
-        public int episodesCount;
-        public int episodeLength;
         public int discsIncluded;
         public int availableCopies;
         public int totalCopies;
@@ -45,16 +38,6 @@ namespace video_rental
         {
             get { return seasons; }
             set { seasons = value; }
-        }
-        public int EpisodesCount
-        {
-            get { return episodesCount; }
-            set { episodesCount = value; }
-        }
-        public int EpisodeLength
-        {
-            get { return episodeLength; }
-            set { episodeLength = value; }
         }
         public int DiscsIncluded
         {

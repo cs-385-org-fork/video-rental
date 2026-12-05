@@ -50,7 +50,7 @@ namespace video_rental
         {
             Movie movie = new Movie();
             movie.Title = tbxTitle.Text;
-            int.TryParse(tbxTotalCopies.Text, out int totalCopies);
+            int.TryParse(tbxAddedToInv.Text, out int totalCopies);
             movie.TotalCopies = totalCopies;
             DbAccess.AddMovie(movie);
             RefreshMovieList();
@@ -60,7 +60,7 @@ namespace video_rental
         {
             BoxSet boxset = new BoxSet();
             boxset.Title = tbxTitle.Text;
-            int.TryParse(tbxTotalCopies.Text, out int totalCopies);
+            int.TryParse(tbxAddedToInv.Text, out int totalCopies);
             boxset.TotalCopies = totalCopies;
             DbAccess.AddBoxSet(boxset);
             RefreshBoxSetList();
@@ -70,7 +70,7 @@ namespace video_rental
         {
             VideoGame game = new VideoGame();
             game.Title = tbxTitle.Text;
-            int.TryParse(tbxTotalCopies.Text, out int totalCopies);
+            int.TryParse(tbxAddedToInv.Text, out int totalCopies);
             game.TotalCopies = totalCopies;
             DbAccess.AddVideoGame(game);
             RefreshVideoGameList();
@@ -81,5 +81,14 @@ namespace video_rental
 
         }
 
+        private void lblCopies_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tbxTitle_KeyDown(object sender, KeyEventArgs e)
+        {
+
+        }
     }
 }

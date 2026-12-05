@@ -7,7 +7,7 @@ namespace video_rental
     internal class VideoGame : InventoryItem
     {
         public string title;
-        public char rating;
+        public string rating;
         public int releaseYear;
         public string platform;
         public string multiplayerInfo;
@@ -20,7 +20,7 @@ namespace video_rental
             set { title = value; }
         }
 
-        public char Rating
+        public string Rating
         {
             get { return rating; }
             set { rating = value; }
