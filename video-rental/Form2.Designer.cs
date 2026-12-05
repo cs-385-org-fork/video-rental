@@ -1,4 +1,4 @@
-﻿namespace video_rental
+namespace video_rental
 {
     partial class Form2
     {

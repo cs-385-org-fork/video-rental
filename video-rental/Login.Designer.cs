@@ -26,7 +26,9 @@
             lblUsername = new Label();
             lblPassword = new Label();
             tbxUsername = new TextBox();
-            textBox1 = new TextBox();
+            tbxPassword = new TextBox();
+            btnCreateUser = new Button();
+            btnLogin = new Button();
             SuspendLayout();
             // 
             // lblUsername
@@ -57,25 +59,49 @@
             tbxUsername.Size = new Size(250, 29);
             tbxUsername.TabIndex = 2;
             // 
-            // textBox1
+            // tbxPassword
             // 
-            textBox1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox1.Location = new Point(12, 92);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(250, 29);
-            textBox1.TabIndex = 3;
+            tbxPassword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            tbxPassword.Location = new Point(12, 92);
+            tbxPassword.Name = "tbxPassword";
+            tbxPassword.Size = new Size(250, 29);
+            tbxPassword.TabIndex = 3;
+            // 
+            // btnCreateUser
+            // 
+            btnCreateUser.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCreateUser.Location = new Point(77, 172);
+            btnCreateUser.Name = "btnCreateUser";
+            btnCreateUser.Size = new Size(120, 30);
+            btnCreateUser.TabIndex = 4;
+            btnCreateUser.Text = "Create User";
+            btnCreateUser.UseVisualStyleBackColor = true;
+            btnCreateUser.Click += btnCreateUser_Click;
+            // 
+            // btnLogin
+            // 
+            btnLogin.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogin.Location = new Point(77, 136);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(120, 30);
+            btnLogin.TabIndex = 5;
+            btnLogin.Text = "Log In";
+            btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += btnLogin_Click;
             // 
             // Login
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(textBox1);
+            ClientSize = new Size(274, 213);
+            Controls.Add(btnLogin);
+            Controls.Add(btnCreateUser);
+            Controls.Add(tbxPassword);
             Controls.Add(tbxUsername);
             Controls.Add(lblPassword);
             Controls.Add(lblUsername);
             Name = "Login";
-            Text = "Login";
+            Text = "Log In";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -85,6 +111,8 @@
         private Label lblUsername;
         private Label lblPassword;
         private TextBox tbxUsername;
-        private TextBox textBox1;
+        private TextBox tbxPassword;
+        private Button btnCreateUser;
+        private Button btnLogin;
     }
 }

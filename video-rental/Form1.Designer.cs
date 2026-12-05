@@ -36,19 +36,30 @@
             tabBrowse = new TabPage();
             tabCart = new TabPage();
             tabAccount = new TabPage();
+            lblPrevCheckedOut = new Label();
+            lbxPrevCheckedOut = new ListBox();
+            lbxCurrentlyCheckedOut = new ListBox();
+            lblCurrentlyCheckedOut = new Label();
             lblUserFullName = new Label();
             lblUsername = new Label();
             button2 = new Button();
             PlaceholderButton = new Button();
-            lblCurrentlyCheckedOut = new Label();
-            lbxCurrentlyCheckedOut = new ListBox();
-            lbxPrevCheckedOut = new ListBox();
-            lblPrevCheckedOut = new Label();
+            btnCheckout = new Button();
+            lblItemInfoTitle = new Label();
+            lblItemInfo1 = new Label();
+            lblItemInfo2 = new Label();
+            lblItemInfo3 = new Label();
+            lblItemInfo4 = new Label();
+            lblItemInfo5 = new Label();
+            lblItemInfo6 = new Label();
+            lblItemInfo7 = new Label();
+            lblItemInfo8 = new Label();
             gbxMovies.SuspendLayout();
             gbxBoxSets.SuspendLayout();
             gbxVideoGames.SuspendLayout();
             tabControl1.SuspendLayout();
             tabBrowse.SuspendLayout();
+            tabCart.SuspendLayout();
             tabAccount.SuspendLayout();
             SuspendLayout();
             // 
@@ -82,7 +93,7 @@
             gbxMovies.ForeColor = SystemColors.WindowText;
             gbxMovies.Location = new Point(3, 6);
             gbxMovies.Name = "gbxMovies";
-            gbxMovies.Size = new Size(250, 400);
+            gbxMovies.Size = new Size(175, 400);
             gbxMovies.TabIndex = 2;
             gbxMovies.TabStop = false;
             gbxMovies.Text = "Movies";
@@ -94,7 +105,7 @@
             lbxMovies.FormattingEnabled = true;
             lbxMovies.Location = new Point(6, 28);
             lbxMovies.Name = "lbxMovies";
-            lbxMovies.Size = new Size(238, 361);
+            lbxMovies.Size = new Size(163, 361);
             lbxMovies.TabIndex = 0;
             lbxMovies.SelectedIndexChanged += lbxMovies_SelectedIndexChanged;
             // 
@@ -104,9 +115,9 @@
             gbxBoxSets.Controls.Add(lbxBoxSets);
             gbxBoxSets.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gbxBoxSets.ForeColor = SystemColors.WindowText;
-            gbxBoxSets.Location = new Point(259, 6);
+            gbxBoxSets.Location = new Point(188, 6);
             gbxBoxSets.Name = "gbxBoxSets";
-            gbxBoxSets.Size = new Size(250, 400);
+            gbxBoxSets.Size = new Size(175, 400);
             gbxBoxSets.TabIndex = 3;
             gbxBoxSets.TabStop = false;
             gbxBoxSets.Text = "TV";
@@ -118,7 +129,7 @@
             lbxBoxSets.FormattingEnabled = true;
             lbxBoxSets.Location = new Point(6, 28);
             lbxBoxSets.Name = "lbxBoxSets";
-            lbxBoxSets.Size = new Size(238, 361);
+            lbxBoxSets.Size = new Size(163, 361);
             lbxBoxSets.TabIndex = 1;
             // 
             // gbxVideoGames
@@ -127,9 +138,9 @@
             gbxVideoGames.Controls.Add(lbxVideoGames);
             gbxVideoGames.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gbxVideoGames.ForeColor = SystemColors.ControlText;
-            gbxVideoGames.Location = new Point(515, 6);
+            gbxVideoGames.Location = new Point(369, 6);
             gbxVideoGames.Name = "gbxVideoGames";
-            gbxVideoGames.Size = new Size(250, 400);
+            gbxVideoGames.Size = new Size(175, 400);
             gbxVideoGames.TabIndex = 4;
             gbxVideoGames.TabStop = false;
             gbxVideoGames.Text = "Video Games";
@@ -141,7 +152,7 @@
             lbxVideoGames.FormattingEnabled = true;
             lbxVideoGames.Location = new Point(6, 28);
             lbxVideoGames.Name = "lbxVideoGames";
-            lbxVideoGames.Size = new Size(238, 361);
+            lbxVideoGames.Size = new Size(163, 361);
             lbxVideoGames.TabIndex = 1;
             // 
             // button1
@@ -168,6 +179,15 @@
             // tabBrowse
             // 
             tabBrowse.BackColor = SystemColors.HotTrack;
+            tabBrowse.Controls.Add(lblItemInfo8);
+            tabBrowse.Controls.Add(lblItemInfo7);
+            tabBrowse.Controls.Add(lblItemInfo6);
+            tabBrowse.Controls.Add(lblItemInfo5);
+            tabBrowse.Controls.Add(lblItemInfo4);
+            tabBrowse.Controls.Add(lblItemInfo3);
+            tabBrowse.Controls.Add(lblItemInfo2);
+            tabBrowse.Controls.Add(lblItemInfo1);
+            tabBrowse.Controls.Add(lblItemInfoTitle);
             tabBrowse.Controls.Add(gbxMovies);
             tabBrowse.Controls.Add(gbxBoxSets);
             tabBrowse.Controls.Add(gbxVideoGames);
@@ -181,6 +201,7 @@
             // tabCart
             // 
             tabCart.BackColor = SystemColors.HotTrack;
+            tabCart.Controls.Add(btnCheckout);
             tabCart.Location = new Point(4, 32);
             tabCart.Name = "tabCart";
             tabCart.Padding = new Padding(3);
@@ -205,6 +226,46 @@
             tabAccount.TabIndex = 2;
             tabAccount.Text = "My Account";
             tabAccount.Enter += tabAccount_Enter;
+            // 
+            // lblPrevCheckedOut
+            // 
+            lblPrevCheckedOut.AutoSize = true;
+            lblPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPrevCheckedOut.ForeColor = SystemColors.ControlLightLight;
+            lblPrevCheckedOut.Location = new Point(226, 71);
+            lblPrevCheckedOut.Name = "lblPrevCheckedOut";
+            lblPrevCheckedOut.Size = new Size(191, 21);
+            lblPrevCheckedOut.TabIndex = 6;
+            lblPrevCheckedOut.Text = "Previously Checked Out";
+            // 
+            // lbxPrevCheckedOut
+            // 
+            lbxPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbxPrevCheckedOut.FormattingEnabled = true;
+            lbxPrevCheckedOut.Location = new Point(226, 95);
+            lbxPrevCheckedOut.Name = "lbxPrevCheckedOut";
+            lbxPrevCheckedOut.Size = new Size(200, 298);
+            lbxPrevCheckedOut.TabIndex = 5;
+            // 
+            // lbxCurrentlyCheckedOut
+            // 
+            lbxCurrentlyCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbxCurrentlyCheckedOut.FormattingEnabled = true;
+            lbxCurrentlyCheckedOut.Location = new Point(9, 95);
+            lbxCurrentlyCheckedOut.Name = "lbxCurrentlyCheckedOut";
+            lbxCurrentlyCheckedOut.Size = new Size(200, 298);
+            lbxCurrentlyCheckedOut.TabIndex = 4;
+            // 
+            // lblCurrentlyCheckedOut
+            // 
+            lblCurrentlyCheckedOut.AutoSize = true;
+            lblCurrentlyCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCurrentlyCheckedOut.ForeColor = SystemColors.ControlLightLight;
+            lblCurrentlyCheckedOut.Location = new Point(9, 71);
+            lblCurrentlyCheckedOut.Name = "lblCurrentlyCheckedOut";
+            lblCurrentlyCheckedOut.Size = new Size(182, 21);
+            lblCurrentlyCheckedOut.TabIndex = 3;
+            lblCurrentlyCheckedOut.Text = "Currently Checked Out";
             // 
             // lblUserFullName
             // 
@@ -248,45 +309,114 @@
             PlaceholderButton.UseVisualStyleBackColor = true;
             PlaceholderButton.Click += button2_Click;
             // 
-            // lblCurrentlyCheckedOut
+            // btnCheckout
             // 
-            lblCurrentlyCheckedOut.AutoSize = true;
-            lblCurrentlyCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCurrentlyCheckedOut.ForeColor = SystemColors.ControlLightLight;
-            lblCurrentlyCheckedOut.Location = new Point(9, 71);
-            lblCurrentlyCheckedOut.Name = "lblCurrentlyCheckedOut";
-            lblCurrentlyCheckedOut.Size = new Size(182, 21);
-            lblCurrentlyCheckedOut.TabIndex = 3;
-            lblCurrentlyCheckedOut.Text = "Currently Checked Out";
+            btnCheckout.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCheckout.Location = new Point(649, 371);
+            btnCheckout.Name = "btnCheckout";
+            btnCheckout.Size = new Size(119, 35);
+            btnCheckout.TabIndex = 8;
+            btnCheckout.Text = "Checkout";
+            btnCheckout.UseVisualStyleBackColor = true;
             // 
-            // lbxCurrentlyCheckedOut
+            // lblItemInfoTitle
             // 
-            lbxCurrentlyCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbxCurrentlyCheckedOut.FormattingEnabled = true;
-            lbxCurrentlyCheckedOut.Location = new Point(9, 95);
-            lbxCurrentlyCheckedOut.Name = "lbxCurrentlyCheckedOut";
-            lbxCurrentlyCheckedOut.Size = new Size(200, 298);
-            lbxCurrentlyCheckedOut.TabIndex = 4;
+            lblItemInfoTitle.AutoSize = true;
+            lblItemInfoTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblItemInfoTitle.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfoTitle.Location = new Point(550, 6);
+            lblItemInfoTitle.Name = "lblItemInfoTitle";
+            lblItemInfoTitle.Size = new Size(141, 21);
+            lblItemInfoTitle.TabIndex = 5;
+            lblItemInfoTitle.Text = "Item Information";
             // 
-            // lbxPrevCheckedOut
+            // lblItemInfo1
             // 
-            lbxPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbxPrevCheckedOut.FormattingEnabled = true;
-            lbxPrevCheckedOut.Location = new Point(226, 95);
-            lbxPrevCheckedOut.Name = "lbxPrevCheckedOut";
-            lbxPrevCheckedOut.Size = new Size(200, 298);
-            lbxPrevCheckedOut.TabIndex = 5;
+            lblItemInfo1.AutoSize = true;
+            lblItemInfo1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblItemInfo1.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo1.Location = new Point(550, 34);
+            lblItemInfo1.Name = "lblItemInfo1";
+            lblItemInfo1.Size = new Size(93, 21);
+            lblItemInfo1.TabIndex = 6;
+            lblItemInfo1.Text = "Line 1 (title)";
             // 
-            // lblPrevCheckedOut
+            // lblItemInfo2
             // 
-            lblPrevCheckedOut.AutoSize = true;
-            lblPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPrevCheckedOut.ForeColor = SystemColors.ControlLightLight;
-            lblPrevCheckedOut.Location = new Point(226, 71);
-            lblPrevCheckedOut.Name = "lblPrevCheckedOut";
-            lblPrevCheckedOut.Size = new Size(191, 21);
-            lblPrevCheckedOut.TabIndex = 6;
-            lblPrevCheckedOut.Text = "Previously Checked Out";
+            lblItemInfo2.AutoSize = true;
+            lblItemInfo2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemInfo2.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo2.Location = new Point(550, 55);
+            lblItemInfo2.Name = "lblItemInfo2";
+            lblItemInfo2.Size = new Size(52, 21);
+            lblItemInfo2.TabIndex = 7;
+            lblItemInfo2.Text = "Line 2";
+            // 
+            // lblItemInfo3
+            // 
+            lblItemInfo3.AutoSize = true;
+            lblItemInfo3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemInfo3.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo3.Location = new Point(550, 76);
+            lblItemInfo3.Name = "lblItemInfo3";
+            lblItemInfo3.Size = new Size(52, 21);
+            lblItemInfo3.TabIndex = 8;
+            lblItemInfo3.Text = "Line 3";
+            // 
+            // lblItemInfo4
+            // 
+            lblItemInfo4.AutoSize = true;
+            lblItemInfo4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemInfo4.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo4.Location = new Point(550, 97);
+            lblItemInfo4.Name = "lblItemInfo4";
+            lblItemInfo4.Size = new Size(52, 21);
+            lblItemInfo4.TabIndex = 9;
+            lblItemInfo4.Text = "Line 4";
+            // 
+            // lblItemInfo5
+            // 
+            lblItemInfo5.AutoSize = true;
+            lblItemInfo5.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemInfo5.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo5.Location = new Point(550, 118);
+            lblItemInfo5.Name = "lblItemInfo5";
+            lblItemInfo5.Size = new Size(52, 21);
+            lblItemInfo5.TabIndex = 10;
+            lblItemInfo5.Text = "Line 5";
+            // 
+            // lblItemInfo6
+            // 
+            lblItemInfo6.AutoSize = true;
+            lblItemInfo6.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemInfo6.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo6.Location = new Point(550, 139);
+            lblItemInfo6.Name = "lblItemInfo6";
+            lblItemInfo6.Size = new Size(52, 21);
+            lblItemInfo6.TabIndex = 11;
+            lblItemInfo6.Text = "Line 6";
+            // 
+            // lblItemInfo7
+            // 
+            lblItemInfo7.AutoSize = true;
+            lblItemInfo7.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemInfo7.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo7.Location = new Point(550, 160);
+            lblItemInfo7.Name = "lblItemInfo7";
+            lblItemInfo7.Size = new Size(52, 21);
+            lblItemInfo7.TabIndex = 12;
+            lblItemInfo7.Text = "Line 7";
+            // 
+            // lblItemInfo8
+            // 
+            lblItemInfo8.AutoSize = true;
+            lblItemInfo8.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemInfo8.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo8.Location = new Point(550, 181);
+            lblItemInfo8.Name = "lblItemInfo8";
+            lblItemInfo8.Size = new Size(52, 21);
+            lblItemInfo8.TabIndex = 13;
+            lblItemInfo8.Text = "Line 8";
             // 
             // Form1
             // 
@@ -306,6 +436,8 @@
             gbxVideoGames.ResumeLayout(false);
             tabControl1.ResumeLayout(false);
             tabBrowse.ResumeLayout(false);
+            tabBrowse.PerformLayout();
+            tabCart.ResumeLayout(false);
             tabAccount.ResumeLayout(false);
             tabAccount.PerformLayout();
             ResumeLayout(false);
@@ -335,5 +467,15 @@
         private ListBox lbxPrevCheckedOut;
         private ListBox lbxCurrentlyCheckedOut;
         private Label lblPrevCheckedOut;
+        private Button btnCheckout;
+        private Label lblItemInfo1;
+        private Label lblItemInfoTitle;
+        private Label lblItemInfo2;
+        private Label lblItemInfo8;
+        private Label lblItemInfo7;
+        private Label lblItemInfo6;
+        private Label lblItemInfo5;
+        private Label lblItemInfo4;
+        private Label lblItemInfo3;
     }
 }

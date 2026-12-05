@@ -489,63 +489,83 @@ namespace video_rental {
 
 
         // user stuff
-        //public int CreateUser(string uname, string pass, bool admin, string name) {
-        //    try {
-        //        using (var connection = new SqliteConnection(ConnectionString)) {
-        //            connection.Open();
+        public int CreateUser(string uname, string pass, bool admin, string name) {
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
 
-        //            // create user
-        //            var command = connection.CreateCommand();
-        //            command.CommandText = @" INSERT INTO Users(UserName, Pword, Administrator, Name) 
-        //                                                        VALUES(@uname, @pword, @admin, @name); ";
-        //            command.Parameters.AddWithValue("@uname", uname);
-        //            command.Parameters.AddWithValue("@pword", pass);
-        //            command.Parameters.AddWithValue("@admin", admin);
-        //            command.Parameters.AddWithValue("@name", name);
-        //            command.ExecuteNonQuery();
+                    // create user
+                    var command = connection.CreateCommand();
+                    command.CommandText = @" INSERT INTO Users(UserName, Pword, Administrator, Name) 
+                                                                VALUES(@uname, @pword, @admin, @name); ";
+                    command.Parameters.AddWithValue("@uname", uname);
+                    command.Parameters.AddWithValue("@pword", pass);
+                    command.Parameters.AddWithValue("@admin", admin);
+                    command.Parameters.AddWithValue("@name", name);
+                    command.ExecuteNonQuery();
 
-        //            // get user's ID
-        //            int uID = -1;
-        //            command = connection.CreateCommand();
-        //            command.CommandText = (" SELECT * FROM Users ORDER BY ID DESC LIMIT 1; "); // select the most recent entry
-        //            using (var reader = command.ExecuteReader()) {
-        //                while (reader.Read()) {
-        //                    uID = reader.GetInt32(0); /* ID */
-        //                }
-        //            }
+                    // get user's ID
+                    int uID = -1;
+                    command = connection.CreateCommand();
+                    command.CommandText = (" SELECT * FROM Users ORDER BY ID DESC LIMIT 1; "); // select the most recent entry
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            uID = reader.GetInt32(0); /* ID */
+                        }
+                    }
 
-        //            return uID;
-        //        }
-        //    }
-        //    catch (Exception ex) {
-        //        MessageBox.Show("Failed to add user to database.\t" + ex.Message);
-        //        return -1;
-        //    }
-        //}
-        //public User GetUser(int id) {
-        //    User user = new User();
+                    return uID;
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to add user to database.\t" + ex.Message);
+                return -1;
+            }
+        }
+        public User GetUser(int id) {
+            User user = new User();
 
-        //    try {
-        //        using (var connection = new SqliteConnection(ConnectionString)) {
-        //            connection.Open();
-        //            var command = connection.CreateCommand();
-        //            command.CommandText = (" SELECT * FROM Users WHERE ID = " + id + "; ");
-        //            using (var reader = command.ExecuteReader()) {
-        //                while (reader.Read()) {
-        //                    // UserName, Pword, Administrator, Name
-        //                    user.UserName = reader.GetString(0);
-        //                }
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex) {
-        //        MessageBox.Show("Failed to retrieve video game from database.\t" + ex.Message);
-        //    }
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT * FROM Users WHERE ID = " + id + "; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            user.UserName = reader.GetString(0);
+                            user.Pword = reader.GetString(1);
+                            user.Admin = reader.GetBoolean(2);
+                            user.Name = reader.GetString(3);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve video game from database.\t" + ex.Message);
+            }
 
-        //    return user;
-        //}
-        //public void LogIn(int id) {
+            return user;
+        }
+        public string LogIn(string uname) {
+            string pword = "";
 
-        //}
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT * FROM Users WHERE UserName = '" + uname + "'; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            pword = reader.GetString(1);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve video game from database.\t" + ex.Message);
+            }
+
+            return pword;
+        }
     }
 }
