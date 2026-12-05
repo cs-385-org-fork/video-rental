@@ -63,7 +63,7 @@ namespace video_rental {
                     command.CommandText = (" CREATE TABLE IF NOT EXISTS VideoGames( ID INTEGER PRIMARY KEY AUTOINCREMENT, ItemID INTEGER, Title TEXT NOT NULL, Year INTEGER, ESRBRating CHAR, Platform TEXT, MultiplayerInfo TEXT, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
                     command.ExecuteNonQuery();
 
-                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Users( ID INTEGER PRIMARY KEY AUTOINCREMENT, UserName TEXT NOT NULL, Pword TEXT, Administrator BOOL NOT NULL, Name TEXT  ); "); // may need to add more later
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Users( ID INTEGER PRIMARY KEY AUTOINCREMENT, UserName TEXT NOT NULL, Pword TEXT, Administrator BOOL NOT NULL, Name TEXT  ); "); // may need to add more stuff later
                     command.ExecuteNonQuery();
                 }
             }
@@ -121,7 +121,7 @@ namespace video_rental {
                         }
                     }
                     command = connection.CreateCommand();
-                    command.CommandText = (" UPDATE Inventory SET MediaID = " + movieID + "WHERE ID = " + itemID);
+                    command.CommandText = (" UPDATE Inventory SET MediaID = " + movieID + " WHERE ID = " + itemID);
                     command.ExecuteNonQuery();
                 }
             }
@@ -267,7 +267,7 @@ namespace video_rental {
                         }
                     }
                     command = connection.CreateCommand();
-                    command.CommandText = (" UPDATE Inventory SET MediaID = " + boxsetID + "WHERE ID = " + itemID);
+                    command.CommandText = (" UPDATE Inventory SET MediaID = " + boxsetID + " WHERE ID = " + itemID);
                     command.ExecuteNonQuery();
                 }
             }
@@ -401,7 +401,7 @@ namespace video_rental {
                         }
                     }
                     command = connection.CreateCommand();
-                    command.CommandText = (" UPDATE Inventory SET MediaID = " + videogameID + "WHERE ID = " + itemID);
+                    command.CommandText = (" UPDATE Inventory SET MediaID = " + videogameID + " WHERE ID = " + itemID);
                     command.ExecuteNonQuery();
                 }
             }
@@ -487,5 +487,65 @@ namespace video_rental {
             return GetVideoGame(videogameID);
         }
 
+
+        // user stuff
+        //public int CreateUser(string uname, string pass, bool admin, string name) {
+        //    try {
+        //        using (var connection = new SqliteConnection(ConnectionString)) {
+        //            connection.Open();
+
+        //            // create user
+        //            var command = connection.CreateCommand();
+        //            command.CommandText = @" INSERT INTO Users(UserName, Pword, Administrator, Name) 
+        //                                                        VALUES(@uname, @pword, @admin, @name); ";
+        //            command.Parameters.AddWithValue("@uname", uname);
+        //            command.Parameters.AddWithValue("@pword", pass);
+        //            command.Parameters.AddWithValue("@admin", admin);
+        //            command.Parameters.AddWithValue("@name", name);
+        //            command.ExecuteNonQuery();
+
+        //            // get user's ID
+        //            int uID = -1;
+        //            command = connection.CreateCommand();
+        //            command.CommandText = (" SELECT * FROM Users ORDER BY ID DESC LIMIT 1; "); // select the most recent entry
+        //            using (var reader = command.ExecuteReader()) {
+        //                while (reader.Read()) {
+        //                    uID = reader.GetInt32(0); /* ID */
+        //                }
+        //            }
+
+        //            return uID;
+        //        }
+        //    }
+        //    catch (Exception ex) {
+        //        MessageBox.Show("Failed to add user to database.\t" + ex.Message);
+        //        return -1;
+        //    }
+        //}
+        //public User GetUser(int id) {
+        //    User user = new User();
+
+        //    try {
+        //        using (var connection = new SqliteConnection(ConnectionString)) {
+        //            connection.Open();
+        //            var command = connection.CreateCommand();
+        //            command.CommandText = (" SELECT * FROM Users WHERE ID = " + id + "; ");
+        //            using (var reader = command.ExecuteReader()) {
+        //                while (reader.Read()) {
+        //                    // UserName, Pword, Administrator, Name
+        //                    user.UserName = reader.GetString(0);
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex) {
+        //        MessageBox.Show("Failed to retrieve video game from database.\t" + ex.Message);
+        //    }
+
+        //    return user;
+        //}
+        //public void LogIn(int id) {
+
+        //}
     }
 }
