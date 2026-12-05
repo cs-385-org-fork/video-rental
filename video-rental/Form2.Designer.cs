@@ -100,6 +100,13 @@
             textBox10 = new TextBox();
             textBox8 = new TextBox();
             label21 = new Label();
+            label34 = new Label();
+            label37 = new Label();
+            label38 = new Label();
+            label39 = new Label();
+            label40 = new Label();
+            label41 = new Label();
+            label42 = new Label();
             tabControl1.SuspendLayout();
             tabMovies.SuspendLayout();
             tabShows.SuspendLayout();
@@ -416,6 +423,13 @@
             // 
             // tabMovies
             // 
+            tabMovies.Controls.Add(label42);
+            tabMovies.Controls.Add(label41);
+            tabMovies.Controls.Add(label40);
+            tabMovies.Controls.Add(label39);
+            tabMovies.Controls.Add(label38);
+            tabMovies.Controls.Add(label37);
+            tabMovies.Controls.Add(label34);
             tabMovies.Controls.Add(textBox17);
             tabMovies.Controls.Add(textBox13);
             tabMovies.Controls.Add(comboBox6);
@@ -844,6 +858,69 @@
             label21.TabIndex = 39;
             label21.Text = "Title:";
             // 
+            // label34
+            // 
+            label34.AutoSize = true;
+            label34.Location = new Point(20, 291);
+            label34.Name = "label34";
+            label34.Size = new Size(91, 32);
+            label34.TabIndex = 52;
+            label34.Text = "label34";
+            // 
+            // label37
+            // 
+            label37.AutoSize = true;
+            label37.Location = new Point(20, 538);
+            label37.Name = "label37";
+            label37.Size = new Size(91, 32);
+            label37.TabIndex = 53;
+            label37.Text = "label37";
+            // 
+            // label38
+            // 
+            label38.AutoSize = true;
+            label38.Location = new Point(20, 385);
+            label38.Name = "label38";
+            label38.Size = new Size(91, 32);
+            label38.TabIndex = 54;
+            label38.Text = "label38";
+            // 
+            // label39
+            // 
+            label39.AutoSize = true;
+            label39.Location = new Point(20, 435);
+            label39.Name = "label39";
+            label39.Size = new Size(91, 32);
+            label39.TabIndex = 55;
+            label39.Text = "label39";
+            // 
+            // label40
+            // 
+            label40.AutoSize = true;
+            label40.Location = new Point(20, 337);
+            label40.Name = "label40";
+            label40.Size = new Size(91, 32);
+            label40.TabIndex = 56;
+            label40.Text = "label40";
+            // 
+            // label41
+            // 
+            label41.AutoSize = true;
+            label41.Location = new Point(20, 486);
+            label41.Name = "label41";
+            label41.Size = new Size(91, 32);
+            label41.TabIndex = 57;
+            label41.Text = "label41";
+            // 
+            // label42
+            // 
+            label42.AutoSize = true;
+            label42.Location = new Point(20, 590);
+            label42.Name = "label42";
+            label42.Size = new Size(91, 32);
+            label42.TabIndex = 58;
+            label42.Text = "label42";
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -941,5 +1018,12 @@
         private TextBox textBox13;
         private ComboBox comboBox6;
         private ComboBox comboBox5;
+        private Label label42;
+        private Label label41;
+        private Label label40;
+        private Label label39;
+        private Label label38;
+        private Label label37;
+        private Label label34;
     }
 }
