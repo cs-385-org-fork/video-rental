@@ -62,36 +62,44 @@
             button2 = new Button();
             tabControl1 = new TabControl();
             tabMovies = new TabPage();
+            textBox17 = new TextBox();
+            textBox13 = new TextBox();
+            comboBox6 = new ComboBox();
+            comboBox5 = new ComboBox();
+            label36 = new Label();
+            label35 = new Label();
+            label33 = new Label();
+            label32 = new Label();
             label24 = new Label();
             listBox1 = new ListBox();
             tabShows = new TabPage();
+            label31 = new Label();
+            label30 = new Label();
+            label29 = new Label();
+            comboBox4 = new ComboBox();
+            label28 = new Label();
+            label27 = new Label();
+            comboBox3 = new ComboBox();
+            textBox16 = new TextBox();
+            textBox15 = new TextBox();
+            textBox12 = new TextBox();
             textBox9 = new TextBox();
             textBox7 = new TextBox();
             label23 = new Label();
             label22 = new Label();
             label3 = new Label();
             tabGames = new TabPage();
+            comboBox2 = new ComboBox();
+            textBox14 = new TextBox();
+            label14 = new Label();
+            label13 = new Label();
+            label26 = new Label();
+            textBox11 = new TextBox();
             label25 = new Label();
             comboBox1 = new ComboBox();
             textBox10 = new TextBox();
             textBox8 = new TextBox();
             label21 = new Label();
-            textBox11 = new TextBox();
-            label26 = new Label();
-            label13 = new Label();
-            label14 = new Label();
-            textBox14 = new TextBox();
-            comboBox2 = new ComboBox();
-            textBox12 = new TextBox();
-            textBox13 = new TextBox();
-            textBox15 = new TextBox();
-            textBox16 = new TextBox();
-            comboBox3 = new ComboBox();
-            label27 = new Label();
-            label28 = new Label();
-            comboBox4 = new ComboBox();
-            label29 = new Label();
-            label30 = new Label();
             tabControl1.SuspendLayout();
             tabMovies.SuspendLayout();
             tabShows.SuspendLayout();
@@ -102,7 +110,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(34, 12);
+            label1.Location = new Point(20, 22);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(102, 35);
@@ -141,7 +149,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(24, 282);
+            label4.Location = new Point(344, 78);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(147, 32);
@@ -160,7 +168,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(34, 406);
+            label6.Location = new Point(347, 188);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(115, 32);
@@ -229,7 +237,7 @@
             // 
             // tbxTitle
             // 
-            tbxTitle.Location = new Point(1277, 78);
+            tbxTitle.Location = new Point(1173, 40);
             tbxTitle.Margin = new Padding(4, 2, 4, 2);
             tbxTitle.Name = "tbxTitle";
             tbxTitle.Size = new Size(201, 39);
@@ -239,7 +247,7 @@
             // 
             // btnAddMovie
             // 
-            btnAddMovie.Location = new Point(1096, 265);
+            btnAddMovie.Location = new Point(1192, 406);
             btnAddMovie.Margin = new Padding(6);
             btnAddMovie.Name = "btnAddMovie";
             btnAddMovie.Size = new Size(146, 49);
@@ -250,7 +258,7 @@
             // 
             // tbxAddedToInv
             // 
-            tbxAddedToInv.Location = new Point(1277, 157);
+            tbxAddedToInv.Location = new Point(1173, 101);
             tbxAddedToInv.Margin = new Padding(4, 2, 4, 2);
             tbxAddedToInv.Name = "tbxAddedToInv";
             tbxAddedToInv.Size = new Size(201, 39);
@@ -259,7 +267,7 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(1120, 78);
+            lblTitle.Location = new Point(1079, 43);
             lblTitle.Margin = new Padding(6, 0, 6, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(65, 32);
@@ -279,7 +287,7 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(34, 337);
+            textBox1.Location = new Point(347, 125);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(200, 39);
             textBox1.TabIndex = 24;
@@ -300,7 +308,7 @@
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(34, 471);
+            textBox4.Location = new Point(347, 235);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(200, 39);
             textBox4.TabIndex = 27;
@@ -340,7 +348,7 @@
             // label17
             // 
             label17.AutoSize = true;
-            label17.Location = new Point(156, 406);
+            label17.Location = new Point(469, 188);
             label17.Name = "label17";
             label17.Size = new Size(91, 32);
             label17.TabIndex = 32;
@@ -349,7 +357,7 @@
             // label18
             // 
             label18.AutoSize = true;
-            label18.Location = new Point(196, 282);
+            label18.Location = new Point(498, 78);
             label18.Name = "label18";
             label18.Size = new Size(91, 32);
             label18.TabIndex = 33;
@@ -382,16 +390,18 @@
             button1.TabIndex = 36;
             button1.Text = "Add Game";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // button2
             // 
-            button2.Location = new Point(1181, 418);
+            button2.Location = new Point(1181, 468);
             button2.Margin = new Padding(6);
             button2.Name = "button2";
             button2.Size = new Size(139, 49);
             button2.TabIndex = 37;
             button2.Text = "Add Show";
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // tabControl1
             // 
@@ -406,6 +416,14 @@
             // 
             // tabMovies
             // 
+            tabMovies.Controls.Add(textBox17);
+            tabMovies.Controls.Add(textBox13);
+            tabMovies.Controls.Add(comboBox6);
+            tabMovies.Controls.Add(comboBox5);
+            tabMovies.Controls.Add(label36);
+            tabMovies.Controls.Add(label35);
+            tabMovies.Controls.Add(label33);
+            tabMovies.Controls.Add(label32);
             tabMovies.Controls.Add(tbxAddedToInv);
             tabMovies.Controls.Add(label24);
             tabMovies.Controls.Add(label1);
@@ -427,10 +445,86 @@
             tabMovies.Text = "Movies";
             tabMovies.UseVisualStyleBackColor = true;
             // 
+            // textBox17
+            // 
+            textBox17.Location = new Point(1173, 337);
+            textBox17.Margin = new Padding(4, 2, 4, 2);
+            textBox17.Name = "textBox17";
+            textBox17.Size = new Size(201, 39);
+            textBox17.TabIndex = 51;
+            // 
+            // textBox13
+            // 
+            textBox13.Location = new Point(1173, 223);
+            textBox13.Margin = new Padding(4, 2, 4, 2);
+            textBox13.Name = "textBox13";
+            textBox13.Size = new Size(201, 39);
+            textBox13.TabIndex = 50;
+            // 
+            // comboBox6
+            // 
+            comboBox6.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox6.FormattingEnabled = true;
+            comboBox6.Items.AddRange(new object[] { "DVD", "Blu-ray", "VHS", "CD-V", "LaserDisc", "Betamax" });
+            comboBox6.Location = new Point(1173, 279);
+            comboBox6.Name = "comboBox6";
+            comboBox6.Size = new Size(201, 40);
+            comboBox6.TabIndex = 49;
+            // 
+            // comboBox5
+            // 
+            comboBox5.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox5.FormattingEnabled = true;
+            comboBox5.Items.AddRange(new object[] { "G", "PG", "PG-13", "R", "NC-17", "NR" });
+            comboBox5.Location = new Point(1173, 154);
+            comboBox5.Name = "comboBox5";
+            comboBox5.Size = new Size(201, 40);
+            comboBox5.TabIndex = 46;
+            // 
+            // label36
+            // 
+            label36.AutoSize = true;
+            label36.Location = new Point(1050, 282);
+            label36.Margin = new Padding(6, 0, 6, 0);
+            label36.Name = "label36";
+            label36.Size = new Size(94, 32);
+            label36.TabIndex = 45;
+            label36.Text = "Format:";
+            // 
+            // label35
+            // 
+            label35.AutoSize = true;
+            label35.Location = new Point(1051, 337);
+            label35.Margin = new Padding(6, 0, 6, 0);
+            label35.Name = "label35";
+            label35.Size = new Size(93, 32);
+            label35.TabIndex = 44;
+            label35.Text = "Length:";
+            // 
+            // label33
+            // 
+            label33.AutoSize = true;
+            label33.Location = new Point(994, 226);
+            label33.Margin = new Padding(6, 0, 6, 0);
+            label33.Name = "label33";
+            label33.Size = new Size(150, 32);
+            label33.TabIndex = 42;
+            label33.Text = "Release Year:";
+            // 
+            // label32
+            // 
+            label32.AutoSize = true;
+            label32.Location = new Point(1057, 162);
+            label32.Margin = new Padding(6, 0, 6, 0);
+            label32.Name = "label32";
+            label32.Size = new Size(87, 32);
+            label32.TabIndex = 41;
+            label32.Text = "Rating:";
+            // 
             // label24
             // 
             label24.AutoSize = true;
-            label24.Location = new Point(670, 420);
+            label24.Location = new Point(897, 104);
             label24.Margin = new Padding(6, 0, 6, 0);
             label24.Name = "label24";
             label24.Size = new Size(247, 32);
@@ -440,7 +534,7 @@
             // listBox1
             // 
             listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(34, 84);
+            listBox1.Location = new Point(20, 78);
             listBox1.Margin = new Padding(4, 2, 4, 2);
             listBox1.Name = "listBox1";
             listBox1.Size = new Size(279, 196);
@@ -448,6 +542,7 @@
             // 
             // tabShows
             // 
+            tabShows.Controls.Add(label31);
             tabShows.Controls.Add(label30);
             tabShows.Controls.Add(label29);
             tabShows.Controls.Add(comboBox4);
@@ -456,7 +551,6 @@
             tabShows.Controls.Add(comboBox3);
             tabShows.Controls.Add(textBox16);
             tabShows.Controls.Add(textBox15);
-            tabShows.Controls.Add(textBox13);
             tabShows.Controls.Add(textBox12);
             tabShows.Controls.Add(textBox9);
             tabShows.Controls.Add(textBox7);
@@ -478,6 +572,100 @@
             tabShows.TabIndex = 1;
             tabShows.Text = "Shows";
             tabShows.UseVisualStyleBackColor = true;
+            // 
+            // label31
+            // 
+            label31.AutoSize = true;
+            label31.Location = new Point(962, 416);
+            label31.Margin = new Padding(6, 0, 6, 0);
+            label31.Name = "label31";
+            label31.Size = new Size(172, 32);
+            label31.TabIndex = 51;
+            label31.Text = "Discs Included:";
+            // 
+            // label30
+            // 
+            label30.AutoSize = true;
+            label30.Location = new Point(1029, 352);
+            label30.Margin = new Padding(6, 0, 6, 0);
+            label30.Name = "label30";
+            label30.Size = new Size(105, 32);
+            label30.TabIndex = 50;
+            label30.Text = "Seasons:";
+            // 
+            // label29
+            // 
+            label29.AutoSize = true;
+            label29.Location = new Point(1040, 283);
+            label29.Margin = new Padding(6, 0, 6, 0);
+            label29.Name = "label29";
+            label29.Size = new Size(94, 32);
+            label29.TabIndex = 49;
+            label29.Text = "Format:";
+            // 
+            // comboBox4
+            // 
+            comboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox4.FormattingEnabled = true;
+            comboBox4.Items.AddRange(new object[] { "DVD", "Blu-ray", "VHS", "CD-V", "LaserDisc", "Betamax" });
+            comboBox4.Location = new Point(1173, 283);
+            comboBox4.Name = "comboBox4";
+            comboBox4.Size = new Size(201, 40);
+            comboBox4.TabIndex = 48;
+            // 
+            // label28
+            // 
+            label28.AutoSize = true;
+            label28.Location = new Point(984, 224);
+            label28.Margin = new Padding(6, 0, 6, 0);
+            label28.Name = "label28";
+            label28.Size = new Size(150, 32);
+            label28.TabIndex = 47;
+            label28.Text = "Release Year:";
+            // 
+            // label27
+            // 
+            label27.AutoSize = true;
+            label27.Location = new Point(1057, 158);
+            label27.Margin = new Padding(6, 0, 6, 0);
+            label27.Name = "label27";
+            label27.Size = new Size(87, 32);
+            label27.TabIndex = 46;
+            label27.Text = "Rating:";
+            // 
+            // comboBox3
+            // 
+            comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox3.FormattingEnabled = true;
+            comboBox3.Items.AddRange(new object[] { "G", "PG", "PG-13", "R", "NC-17", "NR" });
+            comboBox3.Location = new Point(1173, 158);
+            comboBox3.Name = "comboBox3";
+            comboBox3.Size = new Size(201, 40);
+            comboBox3.TabIndex = 45;
+            // 
+            // textBox16
+            // 
+            textBox16.Location = new Point(1173, 409);
+            textBox16.Margin = new Padding(4, 2, 4, 2);
+            textBox16.Name = "textBox16";
+            textBox16.Size = new Size(201, 39);
+            textBox16.TabIndex = 44;
+            // 
+            // textBox15
+            // 
+            textBox15.Location = new Point(1173, 221);
+            textBox15.Margin = new Padding(4, 2, 4, 2);
+            textBox15.Name = "textBox15";
+            textBox15.Size = new Size(201, 39);
+            textBox15.TabIndex = 43;
+            // 
+            // textBox12
+            // 
+            textBox12.Location = new Point(1173, 345);
+            textBox12.Margin = new Padding(4, 2, 4, 2);
+            textBox12.Name = "textBox12";
+            textBox12.Size = new Size(201, 39);
+            textBox12.TabIndex = 41;
             // 
             // textBox9
             // 
@@ -556,6 +744,60 @@
             tabGames.Text = "Games";
             tabGames.UseVisualStyleBackColor = true;
             // 
+            // comboBox2
+            // 
+            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "1", "1-2", "1-3", "1-4", "1-5+", "Co-op Recommended" });
+            comboBox2.Location = new Point(1173, 347);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(201, 40);
+            comboBox2.TabIndex = 51;
+            // 
+            // textBox14
+            // 
+            textBox14.Location = new Point(1172, 284);
+            textBox14.Name = "textBox14";
+            textBox14.Size = new Size(200, 39);
+            textBox14.TabIndex = 50;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Location = new Point(955, 355);
+            label14.Margin = new Padding(6, 0, 6, 0);
+            label14.Name = "label14";
+            label14.Size = new Size(189, 32);
+            label14.TabIndex = 46;
+            label14.Text = "Multiplayer Info:";
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Location = new Point(1035, 284);
+            label13.Margin = new Padding(6, 0, 6, 0);
+            label13.Name = "label13";
+            label13.Size = new Size(109, 32);
+            label13.TabIndex = 45;
+            label13.Text = "Platform:";
+            // 
+            // label26
+            // 
+            label26.AutoSize = true;
+            label26.Location = new Point(997, 222);
+            label26.Margin = new Padding(6, 0, 6, 0);
+            label26.Name = "label26";
+            label26.Size = new Size(150, 32);
+            label26.TabIndex = 44;
+            label26.Text = "Release Year:";
+            // 
+            // textBox11
+            // 
+            textBox11.Location = new Point(1172, 222);
+            textBox11.Name = "textBox11";
+            textBox11.Size = new Size(200, 39);
+            textBox11.TabIndex = 43;
+            // 
             // label25
             // 
             label25.AutoSize = true;
@@ -601,152 +843,6 @@
             label21.Size = new Size(65, 32);
             label21.TabIndex = 39;
             label21.Text = "Title:";
-            // 
-            // textBox11
-            // 
-            textBox11.Location = new Point(1172, 222);
-            textBox11.Name = "textBox11";
-            textBox11.Size = new Size(200, 39);
-            textBox11.TabIndex = 43;
-            // 
-            // label26
-            // 
-            label26.AutoSize = true;
-            label26.Location = new Point(997, 222);
-            label26.Margin = new Padding(6, 0, 6, 0);
-            label26.Name = "label26";
-            label26.Size = new Size(150, 32);
-            label26.TabIndex = 44;
-            label26.Text = "Release Year:";
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Location = new Point(1035, 284);
-            label13.Margin = new Padding(6, 0, 6, 0);
-            label13.Name = "label13";
-            label13.Size = new Size(109, 32);
-            label13.TabIndex = 45;
-            label13.Text = "Platform:";
-            // 
-            // label14
-            // 
-            label14.AutoSize = true;
-            label14.Location = new Point(955, 355);
-            label14.Margin = new Padding(6, 0, 6, 0);
-            label14.Name = "label14";
-            label14.Size = new Size(189, 32);
-            label14.TabIndex = 46;
-            label14.Text = "Multiplayer Info:";
-            // 
-            // textBox14
-            // 
-            textBox14.Location = new Point(1172, 284);
-            textBox14.Name = "textBox14";
-            textBox14.Size = new Size(200, 39);
-            textBox14.TabIndex = 50;
-            // 
-            // comboBox2
-            // 
-            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Items.AddRange(new object[] { "1", "1-2", "1-3", "1-4", "1-5+", "Co-op Recommended" });
-            comboBox2.Location = new Point(1173, 347);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(201, 40);
-            comboBox2.TabIndex = 51;
-            // 
-            // textBox12
-            // 
-            textBox12.Location = new Point(1173, 345);
-            textBox12.Margin = new Padding(4, 2, 4, 2);
-            textBox12.Name = "textBox12";
-            textBox12.Size = new Size(201, 39);
-            textBox12.TabIndex = 41;
-            // 
-            // textBox13
-            // 
-            textBox13.Location = new Point(1173, 612);
-            textBox13.Margin = new Padding(4, 2, 4, 2);
-            textBox13.Name = "textBox13";
-            textBox13.Size = new Size(201, 39);
-            textBox13.TabIndex = 42;
-            // 
-            // textBox15
-            // 
-            textBox15.Location = new Point(1173, 221);
-            textBox15.Margin = new Padding(4, 2, 4, 2);
-            textBox15.Name = "textBox15";
-            textBox15.Size = new Size(201, 39);
-            textBox15.TabIndex = 43;
-            // 
-            // textBox16
-            // 
-            textBox16.Location = new Point(907, 551);
-            textBox16.Margin = new Padding(4, 2, 4, 2);
-            textBox16.Name = "textBox16";
-            textBox16.Size = new Size(201, 39);
-            textBox16.TabIndex = 44;
-            // 
-            // comboBox3
-            // 
-            comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox3.FormattingEnabled = true;
-            comboBox3.Items.AddRange(new object[] { "G", "PG", "PG-13", "R", "NC-17", "NR" });
-            comboBox3.Location = new Point(1173, 158);
-            comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(201, 40);
-            comboBox3.TabIndex = 45;
-            // 
-            // label27
-            // 
-            label27.AutoSize = true;
-            label27.Location = new Point(1057, 158);
-            label27.Margin = new Padding(6, 0, 6, 0);
-            label27.Name = "label27";
-            label27.Size = new Size(87, 32);
-            label27.TabIndex = 46;
-            label27.Text = "Rating:";
-            // 
-            // label28
-            // 
-            label28.AutoSize = true;
-            label28.Location = new Point(984, 224);
-            label28.Margin = new Padding(6, 0, 6, 0);
-            label28.Name = "label28";
-            label28.Size = new Size(150, 32);
-            label28.TabIndex = 47;
-            label28.Text = "Release Year:";
-            // 
-            // comboBox4
-            // 
-            comboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox4.FormattingEnabled = true;
-            comboBox4.Items.AddRange(new object[] { "DVD", "Blu-ray", "VHS", "CD-V", "LaserDisc", "Betamax" });
-            comboBox4.Location = new Point(1173, 283);
-            comboBox4.Name = "comboBox4";
-            comboBox4.Size = new Size(201, 40);
-            comboBox4.TabIndex = 48;
-            // 
-            // label29
-            // 
-            label29.AutoSize = true;
-            label29.Location = new Point(1040, 283);
-            label29.Margin = new Padding(6, 0, 6, 0);
-            label29.Name = "label29";
-            label29.Size = new Size(94, 32);
-            label29.TabIndex = 49;
-            label29.Text = "Format:";
-            // 
-            // label30
-            // 
-            label30.AutoSize = true;
-            label30.Location = new Point(1029, 352);
-            label30.Margin = new Padding(6, 0, 6, 0);
-            label30.Name = "label30";
-            label30.Size = new Size(105, 32);
-            label30.TabIndex = 50;
-            label30.Text = "Seasons:";
             // 
             // Form2
             // 
@@ -829,7 +925,6 @@
         private ComboBox comboBox2;
         private TextBox textBox16;
         private TextBox textBox15;
-        private TextBox textBox13;
         private TextBox textBox12;
         private Label label27;
         private ComboBox comboBox3;
@@ -837,5 +932,14 @@
         private ComboBox comboBox4;
         private Label label29;
         private Label label30;
+        private Label label31;
+        private Label label33;
+        private Label label32;
+        private Label label36;
+        private Label label35;
+        private TextBox textBox17;
+        private TextBox textBox13;
+        private ComboBox comboBox6;
+        private ComboBox comboBox5;
     }
 }

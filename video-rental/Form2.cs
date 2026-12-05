@@ -52,6 +52,11 @@ namespace video_rental
             movie.Title = tbxTitle.Text;
             int.TryParse(tbxAddedToInv.Text, out int totalCopies);
             movie.TotalCopies = totalCopies;
+            movie.AvailableCopies = totalCopies;
+            movie.rating = comboBox5.SelectedItem?.ToString().FirstOrDefault() ?? ' ';
+            movie.releaseYear = int.TryParse(textBox13.Text, out int releaseYear) ? releaseYear : 0;
+            movie.format = comboBox6.SelectedItem?.ToString() ?? string.Empty;
+            movie.length = double.TryParse(textBox17.Text, out double length) ? length : 0.0;
             DbAccess.AddMovie(movie);
             RefreshMovieList();
         }
@@ -89,6 +94,37 @@ namespace video_rental
         private void tbxTitle_KeyDown(object sender, KeyEventArgs e)
         {
 
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            BoxSet boxset = new BoxSet();
+            boxset.Title = textBox7.Text;
+            int.TryParse(textBox9.Text, out int totalCopies);
+            boxset.TotalCopies = totalCopies;
+            boxset.AvailableCopies = totalCopies;
+            boxset.rating = comboBox3.SelectedItem?.ToString().FirstOrDefault() ?? ' ';
+            boxset.releaseYear = int.TryParse(textBox15.Text, out int releaseYear) ? releaseYear : 0;
+            boxset.format = comboBox4.SelectedItem?.ToString() ?? string.Empty;
+            boxset.seasons = textBox12.Text ?? string.Empty;
+            boxset.discsIncluded = int.TryParse(textBox16.Text, out int discsIncluded) ? discsIncluded : 0;
+            DbAccess.AddBoxSet(boxset);
+            RefreshBoxSetList();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            VideoGame game = new VideoGame();
+            game.Title = textBox2.Text;
+            int.TryParse(textBox8.Text, out int totalCopies);
+            game.TotalCopies = totalCopies;
+            game.AvailableCopies = totalCopies;
+            game.rating = comboBox1.SelectedItem?.ToString();
+            game.releaseYear = int.TryParse(textBox11.Text, out int releaseYear) ? releaseYear : 0;
+            game.platform = textBox14.Text ?? string.Empty;
+            game.multiplayerInfo = comboBox2.SelectedItem?.ToString() ?? string.Empty;//multiplayer info
+            DbAccess.AddVideoGame(game);
+            RefreshVideoGameList();
         }
     }
 }
