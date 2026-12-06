@@ -4,6 +4,8 @@ namespace video_rental {
         int currentUser = -1; // ID of the current user, -1 means user isn't logged in
 
         public Form1() {
+            InitializeComponent();
+
             dbAccess.InitializeDatabase();
             List<Movie> movieList = dbAccess.ListMovies();
             List<Movie> showList = dbAccess.ListMovies();
@@ -19,8 +21,6 @@ namespace video_rental {
             foreach (var item in gameList) {
                 lbxVideoGames.Items.Add(item);
             }
-
-            InitializeComponent();
         }
 
 

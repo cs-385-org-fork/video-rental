@@ -62,6 +62,13 @@ namespace video_rental
             button2 = new Button();
             tabControl1 = new TabControl();
             tabMovies = new TabPage();
+            label42 = new Label();
+            label41 = new Label();
+            label40 = new Label();
+            label39 = new Label();
+            label38 = new Label();
+            label37 = new Label();
+            label34 = new Label();
             textBox17 = new TextBox();
             textBox13 = new TextBox();
             comboBox6 = new ComboBox();
@@ -100,13 +107,6 @@ namespace video_rental
             textBox10 = new TextBox();
             textBox8 = new TextBox();
             label21 = new Label();
-            label34 = new Label();
-            label37 = new Label();
-            label38 = new Label();
-            label39 = new Label();
-            label40 = new Label();
-            label41 = new Label();
-            label42 = new Label();
             tabControl1.SuspendLayout();
             tabMovies.SuspendLayout();
             tabShows.SuspendLayout();
@@ -459,6 +459,69 @@ namespace video_rental
             tabMovies.Text = "Movies";
             tabMovies.UseVisualStyleBackColor = true;
             // 
+            // label42
+            // 
+            label42.AutoSize = true;
+            label42.Location = new Point(20, 590);
+            label42.Name = "label42";
+            label42.Size = new Size(91, 32);
+            label42.TabIndex = 58;
+            label42.Text = "label42";
+            // 
+            // label41
+            // 
+            label41.AutoSize = true;
+            label41.Location = new Point(20, 486);
+            label41.Name = "label41";
+            label41.Size = new Size(91, 32);
+            label41.TabIndex = 57;
+            label41.Text = "label41";
+            // 
+            // label40
+            // 
+            label40.AutoSize = true;
+            label40.Location = new Point(20, 337);
+            label40.Name = "label40";
+            label40.Size = new Size(91, 32);
+            label40.TabIndex = 56;
+            label40.Text = "label40";
+            // 
+            // label39
+            // 
+            label39.AutoSize = true;
+            label39.Location = new Point(20, 435);
+            label39.Name = "label39";
+            label39.Size = new Size(91, 32);
+            label39.TabIndex = 55;
+            label39.Text = "label39";
+            // 
+            // label38
+            // 
+            label38.AutoSize = true;
+            label38.Location = new Point(20, 385);
+            label38.Name = "label38";
+            label38.Size = new Size(91, 32);
+            label38.TabIndex = 54;
+            label38.Text = "label38";
+            // 
+            // label37
+            // 
+            label37.AutoSize = true;
+            label37.Location = new Point(20, 538);
+            label37.Name = "label37";
+            label37.Size = new Size(91, 32);
+            label37.TabIndex = 53;
+            label37.Text = "label37";
+            // 
+            // label34
+            // 
+            label34.AutoSize = true;
+            label34.Location = new Point(20, 291);
+            label34.Name = "label34";
+            label34.Size = new Size(91, 32);
+            label34.TabIndex = 52;
+            label34.Text = "label34";
+            // 
             // textBox17
             // 
             textBox17.Location = new Point(1173, 337);
@@ -508,12 +571,12 @@ namespace video_rental
             // label35
             // 
             label35.AutoSize = true;
-            label35.Location = new Point(1051, 337);
+            label35.Location = new Point(943, 337);
             label35.Margin = new Padding(6, 0, 6, 0);
             label35.Name = "label35";
-            label35.Size = new Size(93, 32);
+            label35.Size = new Size(201, 32);
             label35.TabIndex = 44;
-            label35.Text = "Length:";
+            label35.Text = "Length (Minutes):";
             // 
             // label33
             // 
@@ -857,69 +920,6 @@ namespace video_rental
             label21.Size = new Size(65, 32);
             label21.TabIndex = 39;
             label21.Text = "Title:";
-            // 
-            // label34
-            // 
-            label34.AutoSize = true;
-            label34.Location = new Point(20, 291);
-            label34.Name = "label34";
-            label34.Size = new Size(91, 32);
-            label34.TabIndex = 52;
-            label34.Text = "label34";
-            // 
-            // label37
-            // 
-            label37.AutoSize = true;
-            label37.Location = new Point(20, 538);
-            label37.Name = "label37";
-            label37.Size = new Size(91, 32);
-            label37.TabIndex = 53;
-            label37.Text = "label37";
-            // 
-            // label38
-            // 
-            label38.AutoSize = true;
-            label38.Location = new Point(20, 385);
-            label38.Name = "label38";
-            label38.Size = new Size(91, 32);
-            label38.TabIndex = 54;
-            label38.Text = "label38";
-            // 
-            // label39
-            // 
-            label39.AutoSize = true;
-            label39.Location = new Point(20, 435);
-            label39.Name = "label39";
-            label39.Size = new Size(91, 32);
-            label39.TabIndex = 55;
-            label39.Text = "label39";
-            // 
-            // label40
-            // 
-            label40.AutoSize = true;
-            label40.Location = new Point(20, 337);
-            label40.Name = "label40";
-            label40.Size = new Size(91, 32);
-            label40.TabIndex = 56;
-            label40.Text = "label40";
-            // 
-            // label41
-            // 
-            label41.AutoSize = true;
-            label41.Location = new Point(20, 486);
-            label41.Name = "label41";
-            label41.Size = new Size(91, 32);
-            label41.TabIndex = 57;
-            label41.Text = "label41";
-            // 
-            // label42
-            // 
-            label42.AutoSize = true;
-            label42.Location = new Point(20, 590);
-            label42.Name = "label42";
-            label42.Size = new Size(91, 32);
-            label42.TabIndex = 58;
-            label42.Text = "label42";
             // 
             // Form2
             // 

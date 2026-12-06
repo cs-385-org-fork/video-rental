@@ -18,6 +18,8 @@ namespace video_rental
         public Form2()
         {
             InitializeComponent();
+            listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
+            UpdateMovieDetails();
             RefreshMovieList();
             RefreshBoxSetList();
             RefreshVideoGameList();
@@ -32,6 +34,34 @@ namespace video_rental
         {
             listBox1.DisplayMember = nameof(Movie.Title);
             listBox1.DataSource = DbAccess.ListMovies();
+        }
+
+        private void listBox1_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            UpdateMovieDetails();
+        }
+
+        private void UpdateMovieDetails()
+        {
+            if (listBox1.SelectedItem is Movie movie)
+            {
+                label34.Text = $"Title: {movie.Title}";
+                label40.Text = $"Rating: {movie.Rating}";
+                label38.Text = $"Release year: {movie.ReleaseYear}";
+                label39.Text = $"Length: {movie.Length} minutes";
+                label41.Text = $"Format: {movie.Format}";
+                label37.Text = $"Available copies: {movie.AvailableCopies}";
+                label42.Text = $"Total copies: {movie.TotalCopies}";
+                return;
+            }
+
+            label34.Text = "Title:";
+            label40.Text = "Rating:";
+            label38.Text = "Release year:";
+            label39.Text = "Length:";
+            label41.Text = "Format:";
+            label37.Text = "Available copies:";
+            label42.Text = "Total copies:";
         }
 
         private void RefreshBoxSetList()
@@ -53,7 +83,7 @@ namespace video_rental
             int.TryParse(tbxAddedToInv.Text, out int totalCopies);
             movie.TotalCopies = totalCopies;
             movie.AvailableCopies = totalCopies;
-            movie.rating = comboBox5.SelectedItem?.ToString().FirstOrDefault() ?? ' ';
+            movie.Rating = comboBox5.SelectedItem?.ToString() ?? string.Empty;
             movie.releaseYear = int.TryParse(textBox13.Text, out int releaseYear) ? releaseYear : 0;
             movie.format = comboBox6.SelectedItem?.ToString() ?? string.Empty;
             movie.length = double.TryParse(textBox17.Text, out double length) ? length : 0.0;

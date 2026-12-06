@@ -6,7 +6,7 @@ namespace video_rental {
     internal class Movie : InventoryItem
     {
         public string title;
-        public char rating;
+        public string rating;
         public int releaseYear;
         public double length;
         public string format;
@@ -19,7 +19,7 @@ namespace video_rental {
             set { title = value; }
         }
 
-        public char Rating
+        public string Rating
         {
             get { return rating; }
             set { rating = value; }

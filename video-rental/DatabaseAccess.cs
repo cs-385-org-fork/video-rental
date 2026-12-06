@@ -148,13 +148,13 @@ namespace video_rental {
                             Movie mov = new Movie();
 
                             mov.ID = reader.GetInt32(0);
-                            mov.Title = reader.GetString(1);
-                            mov.Length = reader.GetDouble(2);
-                            mov.ReleaseYear = reader.GetInt32(3);
-                            mov.Rating = reader.GetChar(4);
-                            mov.Format = reader.GetString(5);
-                            mov.AvailableCopies = reader.GetInt32(6);
-                            mov.TotalCopies = reader.GetInt32(7);
+                            mov.Title = reader.GetString(2);
+                            mov.Length = reader.GetDouble(3);
+                            mov.ReleaseYear = reader.GetInt32(4);
+                            mov.Rating = reader.GetString(5);
+                            mov.Format = reader.GetString(6);
+                            mov.AvailableCopies = reader.GetInt32(7);
+                            mov.TotalCopies = reader.GetInt32(8);
 
                             movies.Add(mov);
                         }
@@ -179,13 +179,13 @@ namespace video_rental {
                     using (var reader = command.ExecuteReader()) {
                         while (reader.Read()) {
                             mov.ID = reader.GetInt32(0);
-                            mov.Title = reader.GetString(1);
-                            mov.Length = reader.GetDouble(2);
-                            mov.ReleaseYear = reader.GetInt32(3);
-                            mov.Rating = reader.GetChar(4);
-                            mov.Format = reader.GetString(5);
-                            mov.AvailableCopies = reader.GetInt32(6);
-                            mov.TotalCopies = reader.GetInt32(7);
+                            mov.Title = reader.GetString(2);
+                            mov.Length = reader.GetDouble(3);
+                            mov.ReleaseYear = reader.GetInt32(4);
+                            mov.Rating = reader.GetString(5);
+                            mov.Format = reader.GetString(6);
+                            mov.AvailableCopies = reader.GetInt32(7);
+                            mov.TotalCopies = reader.GetInt32(8);
                         }
                     }
                 }
