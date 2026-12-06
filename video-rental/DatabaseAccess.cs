@@ -130,6 +130,83 @@ namespace video_rental {
                 MessageBox.Show("Failed to add movie to database.\t" + ex.Message);
             }
         }
+        public bool UpdateMovieCopies(int movieID, int availableCopies, int totalCopies)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = "UPDATE Movies SET AvailableCopies = @availableCopies, TotalCopies = @totalCopies WHERE ID = @movieID;";
+                    command.Parameters.AddWithValue("@availableCopies", availableCopies);
+                    command.Parameters.AddWithValue("@totalCopies", totalCopies);
+                    command.Parameters.AddWithValue("@movieID", movieID);
+
+                    if (command.ExecuteNonQuery() == 1)
+                    {
+                        return true;
+                    }
+                }
+
+                MessageBox.Show("we dont own this jawn");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to update movie copies.\t" + ex.Message);
+            }
+
+            return false;
+        }
+
+        public bool DeleteMovie(int movieID)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    using (var transaction = connection.BeginTransaction())
+                    {
+                        var command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "SELECT ItemID FROM Movies WHERE ID = @movieID;";
+                        command.Parameters.AddWithValue("@movieID", movieID);
+                        object? itemID = command.ExecuteScalar();
+                        if (itemID is null)
+                        {
+                            MessageBox.Show("The selected movie could not be found.");
+                            return false;
+                        }
+
+                        command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "DELETE FROM Movies WHERE ID = @movieID;";
+                        command.Parameters.AddWithValue("@movieID", movieID);
+                        if (command.ExecuteNonQuery() != 1)
+                        {
+                            MessageBox.Show("The selected movie could not be deleted.");
+                            return false;
+                        }
+
+                        command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "DELETE FROM Inventory WHERE ID = @itemID;";
+                        command.Parameters.AddWithValue("@itemID", itemID);
+                        command.ExecuteNonQuery();
+
+                        transaction.Commit();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to delete movie from database.\t" + ex.Message);
+                return false;
+            }
+        }
+
         public List<Movie> ListMovies()
         { // Return the entire list of movies
             List<Movie> movies = new List<Movie>();
@@ -289,7 +366,7 @@ namespace video_rental {
                             box.Title = reader.GetString(1);
                             box.Seasons = reader.GetString(2);
                             box.ReleaseYear = reader.GetInt32(3);
-                            box.Rating = reader.GetChar(4);
+                            box.Rating = reader.GetString(4);
                             box.Format = reader.GetString(5);
                             box.DiscsIncluded = reader.GetInt32(6);
                             box.AvailableCopies = reader.GetInt32(7);
@@ -304,6 +381,83 @@ namespace video_rental {
 
             return box;
         }
+        public bool UpdateBoxSetCopies(int boxSetID, int availableCopies, int totalCopies)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = "UPDATE BoxSets SET AvailableCopies = @availableCopies, TotalCopies = @totalCopies WHERE ID = @boxSetID;";
+                    command.Parameters.AddWithValue("@availableCopies", availableCopies);
+                    command.Parameters.AddWithValue("@totalCopies", totalCopies);
+                    command.Parameters.AddWithValue("@boxSetID", boxSetID);
+
+                    if (command.ExecuteNonQuery() == 1)
+                    {
+                        return true;
+                    }
+                }
+
+                MessageBox.Show("we no have this");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to update show copies.\t" + ex.Message);
+            }
+
+            return false;
+        }
+
+        public bool DeleteBoxSet(int boxSetID)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    using (var transaction = connection.BeginTransaction())
+                    {
+                        var command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "SELECT ItemID FROM BoxSets WHERE ID = @boxSetID;";
+                        command.Parameters.AddWithValue("@boxSetID", boxSetID);
+                        object? itemID = command.ExecuteScalar();
+                        if (itemID is null || itemID is DBNull)
+                        {
+                            MessageBox.Show("The selected box set could not be found.");
+                            return false;
+                        }
+
+                        command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "DELETE FROM BoxSets WHERE ID = @boxSetID;";
+                        command.Parameters.AddWithValue("@boxSetID", boxSetID);
+                        if (command.ExecuteNonQuery() != 1)
+                        {
+                            MessageBox.Show("The selected box set could not be deleted.");
+                            return false;
+                        }
+
+                        command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "DELETE FROM Inventory WHERE ID = @itemID;";
+                        command.Parameters.AddWithValue("@itemID", itemID);
+                        command.ExecuteNonQuery();
+
+                        transaction.Commit();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to delete box set from database.\t" + ex.Message);
+                return false;
+            }
+        }
+
         public List<BoxSet> ListBoxSets()
         {
             List<BoxSet> boxSets = new List<BoxSet>();
@@ -314,12 +468,23 @@ namespace video_rental {
                 {
                     connection.Open();
                     var command = connection.CreateCommand();
-                    command.CommandText = "SELECT Title FROM BoxSets ORDER BY Title;";
+                    command.CommandText = "SELECT ID, Title, Seasons, Year, MPARating, Format, DiscsIncluded, AvailableCopies, TotalCopies FROM BoxSets ORDER BY Title;";
                     using (var reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            boxSets.Add(new BoxSet { Title = reader.GetString(0) });
+                            boxSets.Add(new BoxSet
+                            {
+                                ID = reader.GetInt32(0),
+                                Title = reader.GetString(1),
+                                Seasons = reader.GetString(2),
+                                ReleaseYear = reader.GetInt32(3),
+                                Rating = reader.GetString(4),
+                                Format = reader.GetString(5),
+                                DiscsIncluded = reader.GetInt32(6),
+                                AvailableCopies = reader.GetInt32(7),
+                                TotalCopies = reader.GetInt32(8)
+                            });
                         }
                     }
                 }
@@ -386,7 +551,7 @@ namespace video_rental {
                     command.Parameters.AddWithValue("@year", game.ReleaseYear);
                     command.Parameters.AddWithValue("@rating", game.Rating);
                     command.Parameters.AddWithValue("@platform", game.Platform);
-                    command.Parameters.AddWithValue("@multiplater", game.MultiplayerInfo);
+                    command.Parameters.AddWithValue("@multiplayer", game.MultiplayerInfo);
                     command.Parameters.AddWithValue("@availCopies", game.AvailableCopies);
                     command.Parameters.AddWithValue("@totalCopies", game.TotalCopies);
                     command.ExecuteNonQuery();
@@ -437,6 +602,83 @@ namespace video_rental {
 
             return game;
         }
+        public bool UpdateVideoGameCopies(int videoGameID, int availableCopies, int totalCopies)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = "UPDATE VideoGames SET AvailableCopies = @availableCopies, TotalCopies = @totalCopies WHERE ID = @videoGameID;";
+                    command.Parameters.AddWithValue("@availableCopies", availableCopies);
+                    command.Parameters.AddWithValue("@totalCopies", totalCopies);
+                    command.Parameters.AddWithValue("@videoGameID", videoGameID);
+
+                    if (command.ExecuteNonQuery() == 1)
+                    {
+                        return true;
+                    }
+                }
+
+                MessageBox.Show("aint got this game.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to update game copies.\t" + ex.Message);
+            }
+
+            return false;
+        }
+
+        public bool DeleteVideoGame(int videoGameID)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(ConnectionString))
+                {
+                    connection.Open();
+                    using (var transaction = connection.BeginTransaction())
+                    {
+                        var command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "SELECT ItemID FROM VideoGames WHERE ID = @videoGameID;";
+                        command.Parameters.AddWithValue("@videoGameID", videoGameID);
+                        object? itemID = command.ExecuteScalar();
+                        if (itemID is null || itemID is DBNull)
+                        {
+                            MessageBox.Show("The selected game could not be found.");
+                            return false;
+                        }
+
+                        command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "DELETE FROM VideoGames WHERE ID = @videoGameID;";
+                        command.Parameters.AddWithValue("@videoGameID", videoGameID);
+                        if (command.ExecuteNonQuery() != 1)
+                        {
+                            MessageBox.Show("The selected game could not be deleted.");
+                            return false;
+                        }
+
+                        command = connection.CreateCommand();
+                        command.Transaction = transaction;
+                        command.CommandText = "DELETE FROM Inventory WHERE ID = @itemID;";
+                        command.Parameters.AddWithValue("@itemID", itemID);
+                        command.ExecuteNonQuery();
+
+                        transaction.Commit();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to delete game from database.\t" + ex.Message);
+                return false;
+            }
+        }
+
         public List<VideoGame> ListVideoGames()
         {
             List<VideoGame> games = new List<VideoGame>();
@@ -447,12 +689,22 @@ namespace video_rental {
                 {
                     connection.Open();
                     var command = connection.CreateCommand();
-                    command.CommandText = "SELECT Title FROM VideoGames ORDER BY Title;";
+                    command.CommandText = "SELECT ID, Title, Year, ESRBRating, Platform, MultiplayerInfo, AvailableCopies, TotalCopies FROM VideoGames ORDER BY Title;";
                     using (var reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            games.Add(new VideoGame { Title = reader.GetString(0) });
+                            games.Add(new VideoGame
+                            {
+                                ID = reader.GetInt32(0),
+                                Title = reader.GetString(1),
+                                ReleaseYear = reader.GetInt32(2),
+                                Rating = reader.GetString(3),
+                                Platform = reader.GetString(4),
+                                MultiplayerInfo = reader.GetString(5),
+                                AvailableCopies = reader.GetInt32(6),
+                                TotalCopies = reader.GetInt32(7)
+                            });
                         }
                     }
                 }

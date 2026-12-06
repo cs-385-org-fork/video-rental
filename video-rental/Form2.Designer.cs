@@ -62,6 +62,7 @@ namespace video_rental
             button2 = new Button();
             tabControl1 = new TabControl();
             tabMovies = new TabPage();
+            button3 = new Button();
             label42 = new Label();
             label41 = new Label();
             label40 = new Label();
@@ -80,6 +81,14 @@ namespace video_rental
             label24 = new Label();
             listBox1 = new ListBox();
             tabShows = new TabPage();
+            button4 = new Button();
+            label49 = new Label();
+            label48 = new Label();
+            label47 = new Label();
+            label46 = new Label();
+            label45 = new Label();
+            label44 = new Label();
+            label43 = new Label();
             label31 = new Label();
             label30 = new Label();
             label29 = new Label();
@@ -96,6 +105,13 @@ namespace video_rental
             label22 = new Label();
             label3 = new Label();
             tabGames = new TabPage();
+            label57 = new Label();
+            label56 = new Label();
+            label55 = new Label();
+            label54 = new Label();
+            label53 = new Label();
+            label52 = new Label();
+            label51 = new Label();
             comboBox2 = new ComboBox();
             textBox14 = new TextBox();
             label14 = new Label();
@@ -107,6 +123,7 @@ namespace video_rental
             textBox10 = new TextBox();
             textBox8 = new TextBox();
             label21 = new Label();
+            button5 = new Button();
             tabControl1.SuspendLayout();
             tabMovies.SuspendLayout();
             tabShows.SuspendLayout();
@@ -423,6 +440,7 @@ namespace video_rental
             // 
             // tabMovies
             // 
+            tabMovies.Controls.Add(button3);
             tabMovies.Controls.Add(label42);
             tabMovies.Controls.Add(label41);
             tabMovies.Controls.Add(label40);
@@ -458,6 +476,16 @@ namespace video_rental
             tabMovies.TabIndex = 0;
             tabMovies.Text = "Movies";
             tabMovies.UseVisualStyleBackColor = true;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(347, 291);
+            button3.Name = "button3";
+            button3.Size = new Size(200, 46);
+            button3.TabIndex = 59;
+            button3.Text = "Delete Movie";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click_1;
             // 
             // label42
             // 
@@ -619,6 +647,14 @@ namespace video_rental
             // 
             // tabShows
             // 
+            tabShows.Controls.Add(button4);
+            tabShows.Controls.Add(label49);
+            tabShows.Controls.Add(label48);
+            tabShows.Controls.Add(label47);
+            tabShows.Controls.Add(label46);
+            tabShows.Controls.Add(label45);
+            tabShows.Controls.Add(label44);
+            tabShows.Controls.Add(label43);
             tabShows.Controls.Add(label31);
             tabShows.Controls.Add(label30);
             tabShows.Controls.Add(label29);
@@ -649,6 +685,78 @@ namespace video_rental
             tabShows.TabIndex = 1;
             tabShows.Text = "Shows";
             tabShows.UseVisualStyleBackColor = true;
+            // 
+            // button4
+            // 
+            button4.Location = new Point(344, 291);
+            button4.Name = "button4";
+            button4.Size = new Size(203, 46);
+            button4.TabIndex = 59;
+            button4.Text = "Delete Box Set";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
+            // 
+            // label49
+            // 
+            label49.AutoSize = true;
+            label49.Location = new Point(20, 335);
+            label49.Name = "label49";
+            label49.Size = new Size(87, 32);
+            label49.TabIndex = 58;
+            label49.Text = "Rating:";
+            // 
+            // label48
+            // 
+            label48.AutoSize = true;
+            label48.Location = new Point(20, 379);
+            label48.Name = "label48";
+            label48.Size = new Size(150, 32);
+            label48.TabIndex = 57;
+            label48.Text = "Release Year:";
+            // 
+            // label47
+            // 
+            label47.AutoSize = true;
+            label47.Location = new Point(20, 423);
+            label47.Name = "label47";
+            label47.Size = new Size(94, 32);
+            label47.TabIndex = 56;
+            label47.Text = "Format:";
+            // 
+            // label46
+            // 
+            label46.AutoSize = true;
+            label46.Location = new Point(20, 467);
+            label46.Name = "label46";
+            label46.Size = new Size(105, 32);
+            label46.TabIndex = 55;
+            label46.Text = "Seasons:";
+            // 
+            // label45
+            // 
+            label45.AutoSize = true;
+            label45.Location = new Point(20, 511);
+            label45.Name = "label45";
+            label45.Size = new Size(172, 32);
+            label45.TabIndex = 54;
+            label45.Text = "Discs Included:";
+            // 
+            // label44
+            // 
+            label44.AutoSize = true;
+            label44.Location = new Point(762, 450);
+            label44.Name = "label44";
+            label44.Size = new Size(0, 32);
+            label44.TabIndex = 53;
+            // 
+            // label43
+            // 
+            label43.AutoSize = true;
+            label43.Location = new Point(20, 291);
+            label43.Name = "label43";
+            label43.Size = new Size(65, 32);
+            label43.TabIndex = 52;
+            label43.Text = "Title:";
             // 
             // label31
             // 
@@ -793,6 +901,14 @@ namespace video_rental
             // 
             // tabGames
             // 
+            tabGames.Controls.Add(button5);
+            tabGames.Controls.Add(label57);
+            tabGames.Controls.Add(label56);
+            tabGames.Controls.Add(label55);
+            tabGames.Controls.Add(label54);
+            tabGames.Controls.Add(label53);
+            tabGames.Controls.Add(label52);
+            tabGames.Controls.Add(label51);
             tabGames.Controls.Add(comboBox2);
             tabGames.Controls.Add(textBox14);
             tabGames.Controls.Add(label14);
@@ -820,6 +936,69 @@ namespace video_rental
             tabGames.TabIndex = 2;
             tabGames.Text = "Games";
             tabGames.UseVisualStyleBackColor = true;
+            // 
+            // label57
+            // 
+            label57.AutoSize = true;
+            label57.Location = new Point(20, 526);
+            label57.Name = "label57";
+            label57.Size = new Size(149, 32);
+            label57.TabIndex = 65;
+            label57.Text = "Total Copies:";
+            // 
+            // label56
+            // 
+            label56.AutoSize = true;
+            label56.Location = new Point(20, 486);
+            label56.Name = "label56";
+            label56.Size = new Size(194, 32);
+            label56.TabIndex = 64;
+            label56.Text = "Available Copies:";
+            // 
+            // label55
+            // 
+            label55.AutoSize = true;
+            label55.Location = new Point(20, 450);
+            label55.Name = "label55";
+            label55.Size = new Size(189, 32);
+            label55.TabIndex = 63;
+            label55.Text = "Multiplayer Info:";
+            // 
+            // label54
+            // 
+            label54.AutoSize = true;
+            label54.Location = new Point(20, 416);
+            label54.Name = "label54";
+            label54.Size = new Size(109, 32);
+            label54.TabIndex = 62;
+            label54.Text = "Platform:";
+            // 
+            // label53
+            // 
+            label53.AutoSize = true;
+            label53.Location = new Point(20, 374);
+            label53.Name = "label53";
+            label53.Size = new Size(150, 32);
+            label53.TabIndex = 61;
+            label53.Text = "Release Year:";
+            // 
+            // label52
+            // 
+            label52.AutoSize = true;
+            label52.Location = new Point(20, 335);
+            label52.Name = "label52";
+            label52.Size = new Size(147, 32);
+            label52.TabIndex = 60;
+            label52.Text = "ESRB Rating:";
+            // 
+            // label51
+            // 
+            label51.AutoSize = true;
+            label51.Location = new Point(20, 291);
+            label51.Name = "label51";
+            label51.Size = new Size(65, 32);
+            label51.TabIndex = 59;
+            label51.Text = "Title:";
             // 
             // comboBox2
             // 
@@ -920,6 +1099,15 @@ namespace video_rental
             label21.Size = new Size(65, 32);
             label21.TabIndex = 39;
             label21.Text = "Title:";
+            // 
+            // button5
+            // 
+            button5.Location = new Point(347, 302);
+            button5.Name = "button5";
+            button5.Size = new Size(201, 46);
+            button5.TabIndex = 66;
+            button5.Text = "Delete Game";
+            button5.UseVisualStyleBackColor = true;
             // 
             // Form2
             // 
@@ -1025,5 +1213,22 @@ namespace video_rental
         private Label label38;
         private Label label37;
         private Label label34;
+        private Label label43;
+        private Label label49;
+        private Label label48;
+        private Label label47;
+        private Label label46;
+        private Label label45;
+        private Label label44;
+        private Label label51;
+        private Label label52;
+        private Label label53;
+        private Label label54;
+        private Label label55;
+        private Label label56;
+        private Label label57;
+        private Button button3;
+        private Button button4;
+        private Button button5;
     }
 }

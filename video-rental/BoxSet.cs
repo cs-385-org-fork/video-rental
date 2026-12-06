@@ -3,7 +3,7 @@
     internal class BoxSet : InventoryItem
     {
         public string title;
-        public char rating;
+        public string rating;
         public int releaseYear;
         public string format;
         public string seasons; //String so you can input as 1, 1-4, 2-3, etc. No math is done with it anyways
@@ -17,7 +17,7 @@
             set { title = value; }
         }
 
-        public char Rating
+        public string Rating
         {
             get { return rating; }
             set { rating = value; }
