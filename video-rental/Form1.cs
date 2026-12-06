@@ -136,12 +136,12 @@ namespace video_rental {
                     if (item is BoxSet currentBoxSet)
                     {
                         currentBoxSet.availableCopies--;
-                        dbAccess.UpdateVideoGameCopies(currentBoxSet.ID, currentBoxSet.availableCopies, currentBoxSet.totalCopies);
+                        dbAccess.UpdateBoxSetCopies(currentBoxSet.ID, currentBoxSet.availableCopies, currentBoxSet.totalCopies);
                     }
                     else if (item is Movie currentMovie)
                     {
                         currentMovie.availableCopies--;
-                        dbAccess.UpdateVideoGameCopies(currentMovie.ID, currentMovie.availableCopies, currentMovie.totalCopies);
+                        dbAccess.UpdateMovieCopies(currentMovie.ID, currentMovie.availableCopies, currentMovie.totalCopies);
                     }
                     else if (item is VideoGame currentVideoGame)
                     {
