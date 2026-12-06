@@ -22,19 +22,23 @@
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             lblTitle1 = new Label();
             lblTitle2 = new Label();
+            button1 = new Button();
+            tabControl1 = new TabControl();
+            tabBrowse = new TabPage();
+            lblItemInfo1 = new Label();
+            lblItemInfoTitle = new Label();
             gbxMovies = new GroupBox();
             lbxMovies = new ListBox();
             gbxBoxSets = new GroupBox();
             lbxBoxSets = new ListBox();
             gbxVideoGames = new GroupBox();
             lbxVideoGames = new ListBox();
-            button1 = new Button();
-            tabControl1 = new TabControl();
-            tabBrowse = new TabPage();
             tabCart = new TabPage();
+            btnCheckout = new Button();
             tabAccount = new TabPage();
             lblPrevCheckedOut = new Label();
             lbxPrevCheckedOut = new ListBox();
@@ -44,21 +48,11 @@
             lblUsername = new Label();
             button2 = new Button();
             PlaceholderButton = new Button();
-            btnCheckout = new Button();
-            lblItemInfoTitle = new Label();
-            lblItemInfo1 = new Label();
-            lblItemInfo2 = new Label();
-            lblItemInfo3 = new Label();
-            lblItemInfo4 = new Label();
-            lblItemInfo5 = new Label();
-            lblItemInfo6 = new Label();
-            lblItemInfo7 = new Label();
-            lblItemInfo8 = new Label();
+            tabControl1.SuspendLayout();
+            tabBrowse.SuspendLayout();
             gbxMovies.SuspendLayout();
             gbxBoxSets.SuspendLayout();
             gbxVideoGames.SuspendLayout();
-            tabControl1.SuspendLayout();
-            tabBrowse.SuspendLayout();
             tabCart.SuspendLayout();
             tabAccount.SuspendLayout();
             SuspendLayout();
@@ -84,6 +78,64 @@
             lblTitle2.Size = new Size(238, 25);
             lblTitle2.TabIndex = 1;
             lblTitle2.Text = "Video Rental Portal";
+            // 
+            // button1
+            // 
+            button1.Location = new Point(25, 186);
+            button1.Name = "button1";
+            button1.Size = new Size(0, 0);
+            button1.TabIndex = 5;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // tabControl1
+            // 
+            tabControl1.Controls.Add(tabBrowse);
+            tabControl1.Controls.Add(tabCart);
+            tabControl1.Controls.Add(tabAccount);
+            tabControl1.Font = new Font("Verdana", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            tabControl1.Location = new Point(12, 51);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(782, 448);
+            tabControl1.TabIndex = 6;
+            // 
+            // tabBrowse
+            // 
+            tabBrowse.BackColor = SystemColors.HotTrack;
+            tabBrowse.Controls.Add(lblItemInfo1);
+            tabBrowse.Controls.Add(lblItemInfoTitle);
+            tabBrowse.Controls.Add(gbxMovies);
+            tabBrowse.Controls.Add(gbxBoxSets);
+            tabBrowse.Controls.Add(gbxVideoGames);
+            tabBrowse.Location = new Point(4, 32);
+            tabBrowse.Name = "tabBrowse";
+            tabBrowse.Padding = new Padding(3);
+            tabBrowse.Size = new Size(774, 412);
+            tabBrowse.TabIndex = 0;
+            tabBrowse.Text = "Browse";
+            // 
+            // lblItemInfo1
+            // 
+            lblItemInfo1.AutoSize = true;
+            lblItemInfo1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblItemInfo1.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfo1.Location = new Point(550, 34);
+            lblItemInfo1.Name = "lblItemInfo1";
+            lblItemInfo1.Size = new Size(93, 21);
+            lblItemInfo1.TabIndex = 6;
+            lblItemInfo1.Text = "Line 1 (title)";
+            // 
+            // lblItemInfoTitle
+            // 
+            lblItemInfoTitle.AutoSize = true;
+            lblItemInfoTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblItemInfoTitle.ForeColor = SystemColors.ControlLightLight;
+            lblItemInfoTitle.Location = new Point(550, 6);
+            lblItemInfoTitle.Name = "lblItemInfoTitle";
+            lblItemInfoTitle.Size = new Size(141, 21);
+            lblItemInfoTitle.TabIndex = 5;
+            lblItemInfoTitle.Text = "Item Information";
             // 
             // gbxMovies
             // 
@@ -131,6 +183,7 @@
             lbxBoxSets.Name = "lbxBoxSets";
             lbxBoxSets.Size = new Size(163, 361);
             lbxBoxSets.TabIndex = 1;
+            lbxBoxSets.SelectedIndexChanged += lbxBoxSets_SelectedIndexChanged;
             // 
             // gbxVideoGames
             // 
@@ -154,49 +207,7 @@
             lbxVideoGames.Name = "lbxVideoGames";
             lbxVideoGames.Size = new Size(163, 361);
             lbxVideoGames.TabIndex = 1;
-            // 
-            // button1
-            // 
-            button1.Location = new Point(25, 186);
-            button1.Name = "button1";
-            button1.Size = new Size(0, 0);
-            button1.TabIndex = 5;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // tabControl1
-            // 
-            tabControl1.Controls.Add(tabBrowse);
-            tabControl1.Controls.Add(tabCart);
-            tabControl1.Controls.Add(tabAccount);
-            tabControl1.Font = new Font("Verdana", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            tabControl1.Location = new Point(12, 51);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(782, 448);
-            tabControl1.TabIndex = 6;
-            // 
-            // tabBrowse
-            // 
-            tabBrowse.BackColor = SystemColors.HotTrack;
-            tabBrowse.Controls.Add(lblItemInfo8);
-            tabBrowse.Controls.Add(lblItemInfo7);
-            tabBrowse.Controls.Add(lblItemInfo6);
-            tabBrowse.Controls.Add(lblItemInfo5);
-            tabBrowse.Controls.Add(lblItemInfo4);
-            tabBrowse.Controls.Add(lblItemInfo3);
-            tabBrowse.Controls.Add(lblItemInfo2);
-            tabBrowse.Controls.Add(lblItemInfo1);
-            tabBrowse.Controls.Add(lblItemInfoTitle);
-            tabBrowse.Controls.Add(gbxMovies);
-            tabBrowse.Controls.Add(gbxBoxSets);
-            tabBrowse.Controls.Add(gbxVideoGames);
-            tabBrowse.Location = new Point(4, 32);
-            tabBrowse.Name = "tabBrowse";
-            tabBrowse.Padding = new Padding(3);
-            tabBrowse.Size = new Size(774, 412);
-            tabBrowse.TabIndex = 0;
-            tabBrowse.Text = "Browse";
+            lbxVideoGames.SelectedIndexChanged += lbxVideoGames_SelectedIndexChanged;
             // 
             // tabCart
             // 
@@ -208,6 +219,16 @@
             tabCart.Size = new Size(774, 412);
             tabCart.TabIndex = 1;
             tabCart.Text = "My Cart (0)";
+            // 
+            // btnCheckout
+            // 
+            btnCheckout.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCheckout.Location = new Point(649, 371);
+            btnCheckout.Name = "btnCheckout";
+            btnCheckout.Size = new Size(119, 35);
+            btnCheckout.TabIndex = 8;
+            btnCheckout.Text = "Checkout";
+            btnCheckout.UseVisualStyleBackColor = true;
             // 
             // tabAccount
             // 
@@ -309,115 +330,6 @@
             PlaceholderButton.UseVisualStyleBackColor = true;
             PlaceholderButton.Click += button2_Click;
             // 
-            // btnCheckout
-            // 
-            btnCheckout.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCheckout.Location = new Point(649, 371);
-            btnCheckout.Name = "btnCheckout";
-            btnCheckout.Size = new Size(119, 35);
-            btnCheckout.TabIndex = 8;
-            btnCheckout.Text = "Checkout";
-            btnCheckout.UseVisualStyleBackColor = true;
-            // 
-            // lblItemInfoTitle
-            // 
-            lblItemInfoTitle.AutoSize = true;
-            lblItemInfoTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblItemInfoTitle.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfoTitle.Location = new Point(550, 6);
-            lblItemInfoTitle.Name = "lblItemInfoTitle";
-            lblItemInfoTitle.Size = new Size(141, 21);
-            lblItemInfoTitle.TabIndex = 5;
-            lblItemInfoTitle.Text = "Item Information";
-            // 
-            // lblItemInfo1
-            // 
-            lblItemInfo1.AutoSize = true;
-            lblItemInfo1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblItemInfo1.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo1.Location = new Point(550, 34);
-            lblItemInfo1.Name = "lblItemInfo1";
-            lblItemInfo1.Size = new Size(93, 21);
-            lblItemInfo1.TabIndex = 6;
-            lblItemInfo1.Text = "Line 1 (title)";
-            // 
-            // lblItemInfo2
-            // 
-            lblItemInfo2.AutoSize = true;
-            lblItemInfo2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemInfo2.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo2.Location = new Point(550, 55);
-            lblItemInfo2.Name = "lblItemInfo2";
-            lblItemInfo2.Size = new Size(52, 21);
-            lblItemInfo2.TabIndex = 7;
-            lblItemInfo2.Text = "Line 2";
-            // 
-            // lblItemInfo3
-            // 
-            lblItemInfo3.AutoSize = true;
-            lblItemInfo3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemInfo3.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo3.Location = new Point(550, 76);
-            lblItemInfo3.Name = "lblItemInfo3";
-            lblItemInfo3.Size = new Size(52, 21);
-            lblItemInfo3.TabIndex = 8;
-            lblItemInfo3.Text = "Line 3";
-            // 
-            // lblItemInfo4
-            // 
-            lblItemInfo4.AutoSize = true;
-            lblItemInfo4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemInfo4.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo4.Location = new Point(550, 97);
-            lblItemInfo4.Name = "lblItemInfo4";
-            lblItemInfo4.Size = new Size(52, 21);
-            lblItemInfo4.TabIndex = 9;
-            lblItemInfo4.Text = "Line 4";
-            // 
-            // lblItemInfo5
-            // 
-            lblItemInfo5.AutoSize = true;
-            lblItemInfo5.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemInfo5.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo5.Location = new Point(550, 118);
-            lblItemInfo5.Name = "lblItemInfo5";
-            lblItemInfo5.Size = new Size(52, 21);
-            lblItemInfo5.TabIndex = 10;
-            lblItemInfo5.Text = "Line 5";
-            // 
-            // lblItemInfo6
-            // 
-            lblItemInfo6.AutoSize = true;
-            lblItemInfo6.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemInfo6.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo6.Location = new Point(550, 139);
-            lblItemInfo6.Name = "lblItemInfo6";
-            lblItemInfo6.Size = new Size(52, 21);
-            lblItemInfo6.TabIndex = 11;
-            lblItemInfo6.Text = "Line 6";
-            // 
-            // lblItemInfo7
-            // 
-            lblItemInfo7.AutoSize = true;
-            lblItemInfo7.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemInfo7.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo7.Location = new Point(550, 160);
-            lblItemInfo7.Name = "lblItemInfo7";
-            lblItemInfo7.Size = new Size(52, 21);
-            lblItemInfo7.TabIndex = 12;
-            lblItemInfo7.Text = "Line 7";
-            // 
-            // lblItemInfo8
-            // 
-            lblItemInfo8.AutoSize = true;
-            lblItemInfo8.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemInfo8.ForeColor = SystemColors.ControlLightLight;
-            lblItemInfo8.Location = new Point(550, 181);
-            lblItemInfo8.Name = "lblItemInfo8";
-            lblItemInfo8.Size = new Size(52, 21);
-            lblItemInfo8.TabIndex = 13;
-            lblItemInfo8.Text = "Line 8";
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -431,12 +343,12 @@
             Controls.Add(lblTitle1);
             Name = "Form1";
             Text = "BluckBosterTM Video Rental Portal";
-            gbxMovies.ResumeLayout(false);
-            gbxBoxSets.ResumeLayout(false);
-            gbxVideoGames.ResumeLayout(false);
             tabControl1.ResumeLayout(false);
             tabBrowse.ResumeLayout(false);
             tabBrowse.PerformLayout();
+            gbxMovies.ResumeLayout(false);
+            gbxBoxSets.ResumeLayout(false);
+            gbxVideoGames.ResumeLayout(false);
             tabCart.ResumeLayout(false);
             tabAccount.ResumeLayout(false);
             tabAccount.PerformLayout();
@@ -448,17 +360,10 @@
 
         private Label lblTitle1;
         private Label lblTitle2;
-        private GroupBox gbxMovies;
-        private GroupBox gbxBoxSets;
-        private GroupBox gbxVideoGames;
         private Button button1;
         private TabControl tabControl1;
-        private TabPage tabBrowse;
         private TabPage tabCart;
         private TabPage tabAccount;
-        private ListBox lbxMovies;
-        private ListBox lbxBoxSets;
-        private ListBox lbxVideoGames;
         private Button PlaceholderButton;
         private Label lblUsername;
         private Button button2;
@@ -468,14 +373,14 @@
         private ListBox lbxCurrentlyCheckedOut;
         private Label lblPrevCheckedOut;
         private Button btnCheckout;
+        private TabPage tabBrowse;
         private Label lblItemInfo1;
         private Label lblItemInfoTitle;
-        private Label lblItemInfo2;
-        private Label lblItemInfo8;
-        private Label lblItemInfo7;
-        private Label lblItemInfo6;
-        private Label lblItemInfo5;
-        private Label lblItemInfo4;
-        private Label lblItemInfo3;
+        private GroupBox gbxMovies;
+        private ListBox lbxMovies;
+        private GroupBox gbxBoxSets;
+        private ListBox lbxBoxSets;
+        private GroupBox gbxVideoGames;
+        private ListBox lbxVideoGames;
     }
 }

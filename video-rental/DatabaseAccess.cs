@@ -468,30 +468,31 @@ namespace video_rental {
                 {
                     connection.Open();
                     var command = connection.CreateCommand();
-                    command.CommandText = "SELECT ID, Title, Seasons, Year, MPARating, Format, DiscsIncluded, AvailableCopies, TotalCopies FROM BoxSets ORDER BY Title;";
+                    command.CommandText = ("SELECT * FROM BoxSets;");
                     using (var reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            boxSets.Add(new BoxSet
-                            {
-                                ID = reader.GetInt32(0),
-                                Title = reader.GetString(1),
-                                Seasons = reader.GetString(2),
-                                ReleaseYear = reader.GetInt32(3),
-                                Rating = reader.GetString(4),
-                                Format = reader.GetString(5),
-                                DiscsIncluded = reader.GetInt32(6),
-                                AvailableCopies = reader.GetInt32(7),
-                                TotalCopies = reader.GetInt32(8)
-                            });
+                            BoxSet box = new BoxSet();
+
+                            box.ID = reader.GetInt32(0);
+                            box.Title = reader.GetString(2);
+                            box.seasons = reader.GetString(3);
+                            box.releaseYear = reader.GetInt32(4);
+                            box.rating = reader.GetString(5);
+                            box.format = reader.GetString(6);
+                            box.discsIncluded = reader.GetInt32(7);
+                            box.availableCopies = reader.GetInt32(8);
+                            box.totalCopies = reader.GetInt32(9);
+
+                            boxSets.Add(box);
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("couldnt get box sets from database. " + ex.Message);
+                MessageBox.Show("Failed to retrieve movie from database.\t" + ex.Message);
             }
 
             return boxSets;
