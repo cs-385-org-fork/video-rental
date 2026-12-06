@@ -38,6 +38,11 @@ namespace video_rental
         public Form2(Form1 register) : this()
         {
             this.register = register;
+
+            this.FormClosed += (sender, e) =>
+            {
+                register.Show();
+            };
         }
 
         private void RefreshMovieList()
