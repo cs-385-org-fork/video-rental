@@ -29,6 +29,7 @@
             button1 = new Button();
             tabControl1 = new TabControl();
             tabBrowse = new TabPage();
+            btnAddToCart = new Button();
             lblItemInfo1 = new Label();
             lblItemInfoTitle = new Label();
             gbxMovies = new GroupBox();
@@ -38,6 +39,8 @@
             gbxVideoGames = new GroupBox();
             lbxVideoGames = new ListBox();
             tabCart = new TabPage();
+            lblItemInfoCart = new Label();
+            lbxCart = new ListBox();
             btnCheckout = new Button();
             tabAccount = new TabPage();
             lblPrevCheckedOut = new Label();
@@ -103,6 +106,7 @@
             // tabBrowse
             // 
             tabBrowse.BackColor = SystemColors.HotTrack;
+            tabBrowse.Controls.Add(btnAddToCart);
             tabBrowse.Controls.Add(lblItemInfo1);
             tabBrowse.Controls.Add(lblItemInfoTitle);
             tabBrowse.Controls.Add(gbxMovies);
@@ -115,6 +119,16 @@
             tabBrowse.TabIndex = 0;
             tabBrowse.Text = "Browse";
             // 
+            // btnAddToCart
+            // 
+            btnAddToCart.Location = new Point(550, 377);
+            btnAddToCart.Name = "btnAddToCart";
+            btnAddToCart.Size = new Size(218, 29);
+            btnAddToCart.TabIndex = 7;
+            btnAddToCart.Text = "Add To Cart";
+            btnAddToCart.UseVisualStyleBackColor = true;
+            btnAddToCart.Click += btnAddToCart_Click;
+            // 
             // lblItemInfo1
             // 
             lblItemInfo1.AutoSize = true;
@@ -122,9 +136,9 @@
             lblItemInfo1.ForeColor = SystemColors.ControlLightLight;
             lblItemInfo1.Location = new Point(550, 34);
             lblItemInfo1.Name = "lblItemInfo1";
-            lblItemInfo1.Size = new Size(93, 21);
+            lblItemInfo1.Size = new Size(272, 21);
             lblItemInfo1.TabIndex = 6;
-            lblItemInfo1.Text = "Line 1 (title)";
+            lblItemInfo1.Text = "Select an item for more information";
             // 
             // lblItemInfoTitle
             // 
@@ -212,6 +226,8 @@
             // tabCart
             // 
             tabCart.BackColor = SystemColors.HotTrack;
+            tabCart.Controls.Add(lblItemInfoCart);
+            tabCart.Controls.Add(lbxCart);
             tabCart.Controls.Add(btnCheckout);
             tabCart.Location = new Point(4, 32);
             tabCart.Name = "tabCart";
@@ -219,6 +235,26 @@
             tabCart.Size = new Size(774, 412);
             tabCart.TabIndex = 1;
             tabCart.Text = "My Cart (0)";
+            // 
+            // lblItemInfoCart
+            // 
+            lblItemInfoCart.AutoSize = true;
+            lblItemInfoCart.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblItemInfoCart.ForeColor = SystemColors.ButtonFace;
+            lblItemInfoCart.Location = new Point(215, 30);
+            lblItemInfoCart.Name = "lblItemInfoCart";
+            lblItemInfoCart.Size = new Size(124, 21);
+            lblItemInfoCart.TabIndex = 10;
+            lblItemInfoCart.Text = "Item Info Again";
+            // 
+            // lbxCart
+            // 
+            lbxCart.FormattingEnabled = true;
+            lbxCart.Location = new Point(15, 30);
+            lbxCart.Name = "lbxCart";
+            lbxCart.Size = new Size(194, 372);
+            lbxCart.TabIndex = 9;
+            lbxCart.SelectedIndexChanged += lbxCart_SelectedIndexChanged;
             // 
             // btnCheckout
             // 
@@ -229,6 +265,7 @@
             btnCheckout.TabIndex = 8;
             btnCheckout.Text = "Checkout";
             btnCheckout.UseVisualStyleBackColor = true;
+            btnCheckout.Click += btnCheckout_Click;
             // 
             // tabAccount
             // 
@@ -350,6 +387,7 @@
             gbxBoxSets.ResumeLayout(false);
             gbxVideoGames.ResumeLayout(false);
             tabCart.ResumeLayout(false);
+            tabCart.PerformLayout();
             tabAccount.ResumeLayout(false);
             tabAccount.PerformLayout();
             ResumeLayout(false);
@@ -382,5 +420,8 @@
         private ListBox lbxBoxSets;
         private GroupBox gbxVideoGames;
         private ListBox lbxVideoGames;
+        private Button btnAddToCart;
+        private ListBox lbxCart;
+        private Label lblItemInfoCart;
     }
 }
