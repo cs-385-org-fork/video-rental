@@ -892,7 +892,7 @@ namespace video_rental {
                 using (var connection = new SqliteConnection(ConnectionString)) {
                     connection.Open();
 
-                    // create user
+                    // create transaction
                     var command = connection.CreateCommand();
                     command.CommandText = @" INSERT INTO Transactions(Date, DueDate, Total, ItemID, CustomerID, Returned) 
                                                                 VALUES(@date, @dueDate, @total, @itemID, @custID, @returned); ";
@@ -936,9 +936,11 @@ namespace video_rental {
                         while (reader.Read()) {
                             trans.TransactionID = reader.GetInt32(0);
                             DateTime dateCheckedOut;
+                            string dateCheckedOutStr = reader.GetString(1);
                             DateTime dateDue;
-                            DateTime.TryParse(reader.GetString(1), out dateCheckedOut);
-                            DateTime.TryParse(reader.GetString(2), out dateDue);
+                            string dateDueStr = reader.GetString(2);
+                            DateTime.TryParse(dateCheckedOutStr, out dateCheckedOut);
+                            DateTime.TryParse(dateDueStr, out dateDue);
                             trans.DateCheckedOut = dateCheckedOut;
                             trans.DateDue = dateDue;
                             trans.InventoryItemID = reader.GetInt32(3);

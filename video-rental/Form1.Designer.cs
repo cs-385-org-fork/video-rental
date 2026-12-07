@@ -57,6 +57,7 @@
             lblCurrentlyCheckedOut = new Label();
             lblUserName = new Label();
             btnLogOut = new Button();
+            btnReturnItem = new Button();
             tabControl1.SuspendLayout();
             tabBrowse.SuspendLayout();
             gbxMovies.SuspendLayout();
@@ -277,6 +278,7 @@
             // tabAccount
             // 
             tabAccount.BackColor = SystemColors.HotTrack;
+            tabAccount.Controls.Add(btnReturnItem);
             tabAccount.Controls.Add(lblAccItemInfo);
             tabAccount.Controls.Add(lblAccItemInfoTitle);
             tabAccount.Controls.Add(btnOpenAdmin);
@@ -458,6 +460,17 @@
             btnLogOut.UseVisualStyleBackColor = true;
             btnLogOut.Click += btnLogOut_Click;
             // 
+            // btnReturnItem
+            // 
+            btnReturnItem.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnReturnItem.Location = new Point(648, 368);
+            btnReturnItem.Name = "btnReturnItem";
+            btnReturnItem.Size = new Size(120, 35);
+            btnReturnItem.TabIndex = 15;
+            btnReturnItem.Text = "Return Item";
+            btnReturnItem.UseVisualStyleBackColor = true;
+            btnReturnItem.Click += btnReturnItem_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -521,5 +534,6 @@
         private Label lblLoginUsername;
         private Label lblAccItemInfo;
         private Label lblAccItemInfoTitle;
+        private Button btnReturnItem;
     }
 }

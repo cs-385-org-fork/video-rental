@@ -1,3 +1,4 @@
+using Microsoft.VisualBasic;
 using System.Reflection.Emit;
 using System.Security.Cryptography;
 using System.Text;
@@ -321,6 +322,7 @@ namespace video_rental {
 
                     dbAccess.AddTransaction(DateTime.Now, (DateTime.Now + (new System.TimeSpan(7, 0, 0, 0))), total, currentItemID, currentUser, false);
                 }
+                tabCart.Text = "My Cart (0)";
             }
             lbxCart.Items.Clear();
             //Refresh the lists
