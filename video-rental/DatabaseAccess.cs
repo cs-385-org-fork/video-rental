@@ -1,7 +1,9 @@
+using Microsoft.Data.Sqlite;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Microsoft.Data.Sqlite;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 /*
  Options for movies, tv shows, and video games
@@ -64,6 +66,9 @@ namespace video_rental {
                     command.ExecuteNonQuery();
 
                     command.CommandText = (" CREATE TABLE IF NOT EXISTS Users( ID INTEGER PRIMARY KEY AUTOINCREMENT, UserName TEXT UNIQUE NOT NULL, Pword TEXT, Administrator BOOL NOT NULL ); "); // may need to add more stuff later
+                    command.ExecuteNonQuery();
+
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Transactions( ID INTEGER PRIMARY KEY AUTOINCREMENT, Date TEXT, DueDate TEXT, Total DOUBLE NOT NULL, ItemID INTEGER NOT NULL, CustomerID INTEGER NOT NULL ); ");
                     command.ExecuteNonQuery();
                 }
             }
@@ -842,6 +847,74 @@ namespace video_rental {
                 MessageBox.Show("Failed to retrieve user information from database.\t" + ex.Message);
             }
             return pword;
+        }
+
+
+        // transaction stuff
+        public int AddTransaction(DateTime date, DateTime dueDate, double total, int itemID, int custID) {
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+
+                    // create user
+                    var command = connection.CreateCommand();
+                    command.CommandText = @" INSERT INTO Transactions(Date, DueDate, Total, ItemID, CustomerID) 
+                                                                VALUES(@date, @dueDate, @total, @itemID, @custID); ";
+                    string dateStr = ( date.ToShortDateString() + date.ToShortTimeString() );
+                    string dueDateStr = ( dueDate.ToShortDateString() + dueDate.ToShortTimeString() );
+                    command.Parameters.AddWithValue("@date", dateStr);
+                    command.Parameters.AddWithValue("@dueDate", dueDateStr);
+                    command.Parameters.AddWithValue("@total", total);
+                    command.Parameters.AddWithValue("@itemID", itemID);
+                    command.Parameters.AddWithValue("@custID", custID);
+                    command.ExecuteNonQuery();
+
+                    // get user's ID
+                    int tID = -1;
+                    command = connection.CreateCommand();
+                    command.CommandText = (" SELECT ID FROM Transactions ORDER BY ID DESC LIMIT 1; "); // select the most recent entry
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            tID = reader.GetInt32(0); /* ID */
+                        }
+                    }
+
+                    return tID;
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to transaction to database.\t" + ex.Message);
+                return -1;
+            }
+        }
+        public User GetTransaction(int id) {
+            Transaction trans = new Transaction();
+
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT * FROM Transactions WHERE ID = " + id + "; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            trans.TransactionID = reader.GetInt32(0);
+                            DateTime dateCheckedOut;
+                            DateTime dateDue;
+                            DateTime.TryParse(reader.GetString(1), out dateCheckedOut);
+                            DateTime.TryParse(reader.GetString(2), out dateDue);
+                            trans.DateCheckedOut = dateCheckedOut;
+                            trans.DateDue = dateDue;
+                            trans.InventoryItemID = reader.GetInt32(3);
+                            trans.CustomerID = reader.GetInt32(4);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve transaction from database.\t" + ex.Message);
+            }
+
+            return trans;
         }
     }
 }
