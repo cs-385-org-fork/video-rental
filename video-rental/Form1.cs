@@ -41,6 +41,9 @@ namespace video_rental {
                 lbxCurrentlyCheckedOut.Visible = false;
                 lblPrevCheckedOut.Visible = false;
                 lbxPrevCheckedOut.Visible = false;
+                lblAccItemInfo.Visible = false;
+                lblAccItemInfoTitle.Visible = false;
+                btnReturnItem.Visible = false;
 
                 lblLoginUsername.Visible = true;
                 tbxUsername.Visible = true;
@@ -64,12 +67,71 @@ namespace video_rental {
                 lbxCurrentlyCheckedOut.Visible = true;
                 lblPrevCheckedOut.Visible = true;
                 lbxPrevCheckedOut.Visible = true;
+                lblAccItemInfo.Visible = true;
+                lblAccItemInfoTitle.Visible = true;
+                btnReturnItem.Visible = true;
 
                 lblUserName.Text = dbAccess.GetUser(currentUser).UserName;
                 if (dbAccess.GetUser(currentUser).Admin) { // if the user is an admin,
                     btnOpenAdmin.Visible = true; // show admin panel button
                 }
+
+                // refresh lbxCurrentlyCheckedOut
+                List<Transaction> currentlyCheckedOut = dbAccess.GetCustomerCurrentTransactions(currentUser);
+                if (currentlyCheckedOut.Count != 0) {
+                    lbxCurrentlyCheckedOut.Items.Clear();
+                    foreach (var trans in currentlyCheckedOut) {
+                        switch (dbAccess.GetItemType(trans.InventoryItemID)) {
+                            case (MediaType.Movie):
+                                Movie mov = dbAccess.GetMovieByItem(trans.InventoryItemID);
+                                lbxCurrentlyCheckedOut.Items.Add(mov.Title + "    Due: " + trans.DateDue.ToShortDateString());
+                                break;
+                            case (MediaType.BoxSet):
+                                BoxSet box = dbAccess.GetBoxSetByItem(trans.InventoryItemID);
+                                lbxCurrentlyCheckedOut.Items.Add(box.Title + "    Due: " + trans.DateDue.ToShortDateString());
+                                break;
+                            case (MediaType.VideoGame):
+                                VideoGame game = dbAccess.GetVideoGameByItem(trans.InventoryItemID);
+                                lbxCurrentlyCheckedOut.Items.Add(game.Title + "    Due: " + trans.DateDue.ToShortDateString());
+                                break;
+                        }
+                    }
+                }
+
+                // refresh lbxPrevCheckedOut
+                List<Transaction> prevCheckedOut = dbAccess.GetCustomerCurrentTransactions(currentUser);
+                if (prevCheckedOut.Count != 0) {
+                    lbxPrevCheckedOut.Items.Clear();
+                    foreach (var trans in prevCheckedOut) {
+                        switch (dbAccess.GetItemType(trans.InventoryItemID)) {
+                            case (MediaType.Movie):
+                                Movie mov = dbAccess.GetMovieByItem(trans.InventoryItemID);
+                                lbxPrevCheckedOut.Items.Add(mov.Title + "    " + trans.DateDue.ToShortDateString());
+                                break;
+                            case (MediaType.BoxSet):
+                                BoxSet box = dbAccess.GetBoxSetByItem(trans.InventoryItemID);
+                                lbxPrevCheckedOut.Items.Add(box.Title + "    " + trans.DateDue.ToShortDateString());
+                                break;
+                            case (MediaType.VideoGame):
+                                VideoGame game = dbAccess.GetVideoGameByItem(trans.InventoryItemID);
+                                lbxPrevCheckedOut.Items.Add(game.Title + "    " + trans.DateDue.ToShortDateString());
+                                break;
+                        }
+                    }
+                }
             }
+        }
+
+        private void lbxCurrentlyCheckedOut_Click(object sender, EventArgs e) {
+
+        }
+
+        private void lbxPrevCheckedOut_Click(object sender, EventArgs e) {
+
+        }
+
+        private void btnReturnItem_Click(object sender, EventArgs e) {
+
         }
 
         public string Salt(string word) {

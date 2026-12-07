@@ -68,7 +68,7 @@ namespace video_rental {
                     command.CommandText = (" CREATE TABLE IF NOT EXISTS Users( ID INTEGER PRIMARY KEY AUTOINCREMENT, UserName TEXT UNIQUE NOT NULL, Pword TEXT, Administrator BOOL NOT NULL ); "); // may need to add more stuff later
                     command.ExecuteNonQuery();
 
-                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Transactions( ID INTEGER PRIMARY KEY AUTOINCREMENT, Date TEXT, DueDate TEXT, Total DOUBLE NOT NULL, ItemID INTEGER NOT NULL, CustomerID INTEGER NOT NULL ); ");
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Transactions( ID INTEGER PRIMARY KEY AUTOINCREMENT, Date TEXT, DueDate TEXT, Total DOUBLE NOT NULL, ItemID INTEGER NOT NULL, CustomerID INTEGER NOT NULL, Returned BOOLEAN NOT NULL ); ");
                     command.ExecuteNonQuery();
                 }
             }
@@ -77,6 +77,42 @@ namespace video_rental {
                 MessageBox.Show("Error initializing database.\t" + ex.Message);
             }
         }
+
+
+        public MediaType GetItemType(int id) {
+            int typeInt = 0;
+
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT MediaType FROM Inventory WHERE ID = " + id + "; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            typeInt = reader.GetInt32(0);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve item from database.\t" + ex.Message);
+            }
+
+            switch (typeInt) {
+                case (0):
+                    return MediaType.Movie;
+                    break;
+                case (1):
+                    return MediaType.BoxSet;
+                    break;
+
+                case (2):
+                    return MediaType.VideoGame;
+                    break;
+                default:
+                    return MediaType.Movie; // just to make compiler shut up
+            }
+        } 
 
 
         public void AddMovie(Movie mov) {
@@ -944,28 +980,64 @@ namespace video_rental {
         public List<Transaction> GetCustomerCurrentTransactions(int custID) {
             List<Transaction> transactions = new List<Transaction>();
 
-            //try {
-            //    using (var connection = new SqliteConnection(ConnectionString)) {
-            //        connection.Open();
-            //        var command = connection.CreateCommand();
-            //        command.CommandText = (" SELECT * FROM Transactions WHERE CustomerID = " + custID + " AND Returned = false; ");
-            //        using (var reader = command.ExecuteReader()) {
-            //            while (reader.Read()) {
-                            
-            //            }
-            //        }
-            //    }
-            //}
-            //catch (Exception ex) {
-            //    MessageBox.Show("Failed to retrieve transaction from database.\t" + ex.Message);
-            //}
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT * FROM Transactions WHERE CustomerID = " + custID + " AND Returned = false; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            Transaction trans = new Transaction();
+                            trans.TransactionID = reader.GetInt32(0);
+                            DateTime dateCheckedOut;
+                            DateTime dateDue;
+                            DateTime.TryParse(reader.GetString(1), out dateCheckedOut);
+                            DateTime.TryParse(reader.GetString(2), out dateDue);
+                            trans.DateCheckedOut = dateCheckedOut;
+                            trans.DateDue = dateDue;
+                            trans.InventoryItemID = reader.GetInt32(3);
+                            trans.CustomerID = reader.GetInt32(4);
+                            trans.Returned = reader.GetBoolean(5);
+                            transactions.Add(trans);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve transaction from database.\t" + ex.Message);
+            }
 
             return transactions;
         }
         public List<Transaction> GetCustomerReturnedTransactions(int custID) {
             List<Transaction> transactions = new List<Transaction>();
 
-
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT * FROM Transactions WHERE CustomerID = " + custID + " AND Returned = true; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            Transaction trans = new Transaction();
+                            trans.TransactionID = reader.GetInt32(0);
+                            DateTime dateCheckedOut;
+                            DateTime dateDue;
+                            DateTime.TryParse(reader.GetString(1), out dateCheckedOut);
+                            DateTime.TryParse(reader.GetString(2), out dateDue);
+                            trans.DateCheckedOut = dateCheckedOut;
+                            trans.DateDue = dateDue;
+                            trans.InventoryItemID = reader.GetInt32(3);
+                            trans.CustomerID = reader.GetInt32(4);
+                            trans.Returned = reader.GetBoolean(5);
+                            transactions.Add(trans);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve transaction from database.\t" + ex.Message);
+            }
 
             return transactions;
         }

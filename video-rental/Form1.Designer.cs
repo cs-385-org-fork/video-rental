@@ -42,6 +42,9 @@
             lbxCart = new ListBox();
             btnCheckout = new Button();
             tabAccount = new TabPage();
+            btnReturnItem = new Button();
+            lblAccItemInfo = new Label();
+            lblAccItemInfoTitle = new Label();
             btnOpenAdmin = new Button();
             btnLogin = new Button();
             btnCreateUser = new Button();
@@ -55,8 +58,6 @@
             lblCurrentlyCheckedOut = new Label();
             lblUserName = new Label();
             btnLogOut = new Button();
-            label1 = new Label();
-            label2 = new Label();
             tabControl1.SuspendLayout();
             tabBrowse.SuspendLayout();
             gbxMovies.SuspendLayout();
@@ -127,9 +128,10 @@
             // 
             // btnAddToCart
             // 
-            btnAddToCart.Location = new Point(550, 377);
+            btnAddToCart.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAddToCart.Location = new Point(648, 371);
             btnAddToCart.Name = "btnAddToCart";
-            btnAddToCart.Size = new Size(218, 29);
+            btnAddToCart.Size = new Size(120, 35);
             btnAddToCart.TabIndex = 7;
             btnAddToCart.Text = "Add To Cart";
             btnAddToCart.UseVisualStyleBackColor = true;
@@ -265,9 +267,9 @@
             // btnCheckout
             // 
             btnCheckout.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCheckout.Location = new Point(649, 371);
+            btnCheckout.Location = new Point(648, 371);
             btnCheckout.Name = "btnCheckout";
-            btnCheckout.Size = new Size(119, 35);
+            btnCheckout.Size = new Size(120, 35);
             btnCheckout.TabIndex = 8;
             btnCheckout.Text = "Checkout";
             btnCheckout.UseVisualStyleBackColor = true;
@@ -276,8 +278,9 @@
             // tabAccount
             // 
             tabAccount.BackColor = SystemColors.HotTrack;
-            tabAccount.Controls.Add(label1);
-            tabAccount.Controls.Add(label2);
+            tabAccount.Controls.Add(btnReturnItem);
+            tabAccount.Controls.Add(lblAccItemInfo);
+            tabAccount.Controls.Add(lblAccItemInfoTitle);
             tabAccount.Controls.Add(btnOpenAdmin);
             tabAccount.Controls.Add(btnLogin);
             tabAccount.Controls.Add(btnCreateUser);
@@ -298,6 +301,39 @@
             tabAccount.TabIndex = 2;
             tabAccount.Text = "My Account";
             tabAccount.Enter += tabAccount_Enter;
+            // 
+            // btnReturnItem
+            // 
+            btnReturnItem.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnReturnItem.Location = new Point(648, 371);
+            btnReturnItem.Name = "btnReturnItem";
+            btnReturnItem.Size = new Size(120, 35);
+            btnReturnItem.TabIndex = 15;
+            btnReturnItem.Text = "Return Item";
+            btnReturnItem.UseVisualStyleBackColor = true;
+            btnReturnItem.Click += btnReturnItem_Click;
+            // 
+            // lblAccItemInfo
+            // 
+            lblAccItemInfo.AutoSize = true;
+            lblAccItemInfo.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAccItemInfo.ForeColor = SystemColors.ControlLightLight;
+            lblAccItemInfo.Location = new Point(455, 77);
+            lblAccItemInfo.Name = "lblAccItemInfo";
+            lblAccItemInfo.Size = new Size(272, 21);
+            lblAccItemInfo.TabIndex = 14;
+            lblAccItemInfo.Text = "Select an item for more information";
+            // 
+            // lblAccItemInfoTitle
+            // 
+            lblAccItemInfoTitle.AutoSize = true;
+            lblAccItemInfoTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAccItemInfoTitle.ForeColor = SystemColors.ControlLightLight;
+            lblAccItemInfoTitle.Location = new Point(455, 49);
+            lblAccItemInfoTitle.Name = "lblAccItemInfoTitle";
+            lblAccItemInfoTitle.Size = new Size(141, 21);
+            lblAccItemInfoTitle.TabIndex = 13;
+            lblAccItemInfoTitle.Text = "Item Information";
             // 
             // btnOpenAdmin
             // 
@@ -339,6 +375,7 @@
             tbxPassword.Name = "tbxPassword";
             tbxPassword.Size = new Size(250, 29);
             tbxPassword.TabIndex = 10;
+            tbxPassword.UseSystemPasswordChar = true;
             // 
             // tbxUsername
             // 
@@ -375,7 +412,7 @@
             lblPrevCheckedOut.AutoSize = true;
             lblPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPrevCheckedOut.ForeColor = SystemColors.ControlLightLight;
-            lblPrevCheckedOut.Location = new Point(226, 49);
+            lblPrevCheckedOut.Location = new Point(9, 228);
             lblPrevCheckedOut.Name = "lblPrevCheckedOut";
             lblPrevCheckedOut.Size = new Size(191, 21);
             lblPrevCheckedOut.TabIndex = 6;
@@ -385,10 +422,11 @@
             // 
             lbxPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbxPrevCheckedOut.FormattingEnabled = true;
-            lbxPrevCheckedOut.Location = new Point(226, 73);
+            lbxPrevCheckedOut.Location = new Point(6, 252);
             lbxPrevCheckedOut.Name = "lbxPrevCheckedOut";
-            lbxPrevCheckedOut.Size = new Size(200, 319);
+            lbxPrevCheckedOut.Size = new Size(420, 151);
             lbxPrevCheckedOut.TabIndex = 5;
+            lbxPrevCheckedOut.Click += lbxPrevCheckedOut_Click;
             // 
             // lbxCurrentlyCheckedOut
             // 
@@ -396,8 +434,9 @@
             lbxCurrentlyCheckedOut.FormattingEnabled = true;
             lbxCurrentlyCheckedOut.Location = new Point(6, 73);
             lbxCurrentlyCheckedOut.Name = "lbxCurrentlyCheckedOut";
-            lbxCurrentlyCheckedOut.Size = new Size(200, 319);
+            lbxCurrentlyCheckedOut.Size = new Size(420, 130);
             lbxCurrentlyCheckedOut.TabIndex = 4;
+            lbxCurrentlyCheckedOut.Click += lbxCurrentlyCheckedOut_Click;
             // 
             // lblCurrentlyCheckedOut
             // 
@@ -431,28 +470,6 @@
             btnLogOut.Text = "Log Out";
             btnLogOut.UseVisualStyleBackColor = true;
             btnLogOut.Click += btnLogOut_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = SystemColors.ControlLightLight;
-            label1.Location = new Point(455, 77);
-            label1.Name = "label1";
-            label1.Size = new Size(272, 21);
-            label1.TabIndex = 14;
-            label1.Text = "Select an item for more information";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = SystemColors.ControlLightLight;
-            label2.Location = new Point(455, 49);
-            label2.Name = "label2";
-            label2.Size = new Size(141, 21);
-            label2.TabIndex = 13;
-            label2.Text = "Item Information";
             // 
             // Form1
             // 
@@ -515,7 +532,8 @@
         private TextBox tbxUsername;
         private Label lblPassword;
         private Label lblLoginUsername;
-        private Label label1;
-        private Label label2;
+        private Label lblAccItemInfo;
+        private Label lblAccItemInfoTitle;
+        private Button btnReturnItem;
     }
 }
