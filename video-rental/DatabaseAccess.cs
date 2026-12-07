@@ -896,8 +896,8 @@ namespace video_rental {
                     var command = connection.CreateCommand();
                     command.CommandText = @" INSERT INTO Transactions(Date, DueDate, Total, ItemID, CustomerID, Returned) 
                                                                 VALUES(@date, @dueDate, @total, @itemID, @custID, @returned); ";
-                    string dateStr = ( date.ToShortDateString() + date.ToShortTimeString() );
-                    string dueDateStr = ( dueDate.ToShortDateString() + dueDate.ToShortTimeString() );
+                    string dateStr = ( date.ToShortDateString() + " " + date.ToShortTimeString() );
+                    string dueDateStr = ( dueDate.ToShortDateString() + " " + dueDate.ToShortTimeString() );
                     command.Parameters.AddWithValue("@date", dateStr);
                     command.Parameters.AddWithValue("@dueDate", dueDateStr);
                     command.Parameters.AddWithValue("@total", total);
@@ -906,7 +906,7 @@ namespace video_rental {
                     command.Parameters.AddWithValue("@returned", returned);
                     command.ExecuteNonQuery();
 
-                    // get user's ID
+                    // get transaction ID
                     int tID = -1;
                     command = connection.CreateCommand();
                     command.CommandText = (" SELECT ID FROM Transactions ORDER BY ID DESC LIMIT 1; "); // select the most recent entry
@@ -967,9 +967,10 @@ namespace video_rental {
                         }
                     }
 
-                    if (returned) {
+                    if (returned == false) {
                         command.CommandText = ("UPDATE Transactions SET Returned = @returned, WHERE ID = " + transID + "; ");
-                        command.Parameters.AddWithValue("@returned", returned);
+                        command.Parameters.AddWithValue("@returned", true);
+                        MessageBox.Show("The item has been returned!");
                     }
                 }
             }
