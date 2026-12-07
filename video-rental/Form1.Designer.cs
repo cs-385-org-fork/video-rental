@@ -22,8 +22,7 @@
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent()
-        {
+        private void InitializeComponent() {
             lblTitle1 = new Label();
             lblTitle2 = new Label();
             button1 = new Button();
@@ -43,13 +42,18 @@
             lbxCart = new ListBox();
             btnCheckout = new Button();
             tabAccount = new TabPage();
+            btnLogin = new Button();
+            btnCreateUser = new Button();
+            tbxPassword = new TextBox();
+            tbxUsername = new TextBox();
+            lblPassword = new Label();
+            lblLoginUsername = new Label();
             lblPrevCheckedOut = new Label();
             lbxPrevCheckedOut = new ListBox();
             lbxCurrentlyCheckedOut = new ListBox();
             lblCurrentlyCheckedOut = new Label();
-            lblUserFullName = new Label();
-            lblUsername = new Label();
-            button2 = new Button();
+            lblUserName = new Label();
+            btnLogOut = new Button();
             PlaceholderButton = new Button();
             tabControl1.SuspendLayout();
             tabBrowse.SuspendLayout();
@@ -270,13 +274,18 @@
             // tabAccount
             // 
             tabAccount.BackColor = SystemColors.HotTrack;
+            tabAccount.Controls.Add(btnLogin);
+            tabAccount.Controls.Add(btnCreateUser);
+            tabAccount.Controls.Add(tbxPassword);
+            tabAccount.Controls.Add(tbxUsername);
+            tabAccount.Controls.Add(lblPassword);
+            tabAccount.Controls.Add(lblLoginUsername);
             tabAccount.Controls.Add(lblPrevCheckedOut);
             tabAccount.Controls.Add(lbxPrevCheckedOut);
             tabAccount.Controls.Add(lbxCurrentlyCheckedOut);
             tabAccount.Controls.Add(lblCurrentlyCheckedOut);
-            tabAccount.Controls.Add(lblUserFullName);
-            tabAccount.Controls.Add(lblUsername);
-            tabAccount.Controls.Add(button2);
+            tabAccount.Controls.Add(lblUserName);
+            tabAccount.Controls.Add(btnLogOut);
             tabAccount.Location = new Point(4, 32);
             tabAccount.Name = "tabAccount";
             tabAccount.Padding = new Padding(3);
@@ -285,12 +294,72 @@
             tabAccount.Text = "My Account";
             tabAccount.Enter += tabAccount_Enter;
             // 
+            // btnLogin
+            // 
+            btnLogin.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogin.Location = new Point(327, 237);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(120, 30);
+            btnLogin.TabIndex = 12;
+            btnLogin.Text = "Log In";
+            btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += btnLogin_Click;
+            // 
+            // btnCreateUser
+            // 
+            btnCreateUser.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCreateUser.Location = new Point(327, 273);
+            btnCreateUser.Name = "btnCreateUser";
+            btnCreateUser.Size = new Size(120, 30);
+            btnCreateUser.TabIndex = 11;
+            btnCreateUser.Text = "Create User";
+            btnCreateUser.UseVisualStyleBackColor = true;
+            btnCreateUser.Click += btnCreateUser_Click;
+            // 
+            // tbxPassword
+            // 
+            tbxPassword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            tbxPassword.Location = new Point(262, 193);
+            tbxPassword.Name = "tbxPassword";
+            tbxPassword.Size = new Size(250, 29);
+            tbxPassword.TabIndex = 10;
+            // 
+            // tbxUsername
+            // 
+            tbxUsername.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            tbxUsername.Location = new Point(262, 131);
+            tbxUsername.Name = "tbxUsername";
+            tbxUsername.Size = new Size(250, 29);
+            tbxUsername.TabIndex = 9;
+            // 
+            // lblPassword
+            // 
+            lblPassword.AutoSize = true;
+            lblPassword.Font = new Font("Verdana", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPassword.ForeColor = SystemColors.ControlLightLight;
+            lblPassword.Location = new Point(345, 172);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(85, 18);
+            lblPassword.TabIndex = 8;
+            lblPassword.Text = "Password";
+            // 
+            // lblLoginUsername
+            // 
+            lblLoginUsername.AutoSize = true;
+            lblLoginUsername.Font = new Font("Verdana", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblLoginUsername.ForeColor = SystemColors.ControlLightLight;
+            lblLoginUsername.Location = new Point(342, 110);
+            lblLoginUsername.Name = "lblLoginUsername";
+            lblLoginUsername.Size = new Size(90, 18);
+            lblLoginUsername.TabIndex = 7;
+            lblLoginUsername.Text = "Username";
+            // 
             // lblPrevCheckedOut
             // 
             lblPrevCheckedOut.AutoSize = true;
             lblPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPrevCheckedOut.ForeColor = SystemColors.ControlLightLight;
-            lblPrevCheckedOut.Location = new Point(226, 71);
+            lblPrevCheckedOut.Location = new Point(226, 49);
             lblPrevCheckedOut.Name = "lblPrevCheckedOut";
             lblPrevCheckedOut.Size = new Size(191, 21);
             lblPrevCheckedOut.TabIndex = 6;
@@ -300,18 +369,18 @@
             // 
             lbxPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbxPrevCheckedOut.FormattingEnabled = true;
-            lbxPrevCheckedOut.Location = new Point(226, 95);
+            lbxPrevCheckedOut.Location = new Point(226, 73);
             lbxPrevCheckedOut.Name = "lbxPrevCheckedOut";
-            lbxPrevCheckedOut.Size = new Size(200, 298);
+            lbxPrevCheckedOut.Size = new Size(200, 319);
             lbxPrevCheckedOut.TabIndex = 5;
             // 
             // lbxCurrentlyCheckedOut
             // 
             lbxCurrentlyCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbxCurrentlyCheckedOut.FormattingEnabled = true;
-            lbxCurrentlyCheckedOut.Location = new Point(9, 95);
+            lbxCurrentlyCheckedOut.Location = new Point(6, 73);
             lbxCurrentlyCheckedOut.Name = "lbxCurrentlyCheckedOut";
-            lbxCurrentlyCheckedOut.Size = new Size(200, 298);
+            lbxCurrentlyCheckedOut.Size = new Size(200, 319);
             lbxCurrentlyCheckedOut.TabIndex = 4;
             // 
             // lblCurrentlyCheckedOut
@@ -319,43 +388,33 @@
             lblCurrentlyCheckedOut.AutoSize = true;
             lblCurrentlyCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCurrentlyCheckedOut.ForeColor = SystemColors.ControlLightLight;
-            lblCurrentlyCheckedOut.Location = new Point(9, 71);
+            lblCurrentlyCheckedOut.Location = new Point(6, 49);
             lblCurrentlyCheckedOut.Name = "lblCurrentlyCheckedOut";
             lblCurrentlyCheckedOut.Size = new Size(182, 21);
             lblCurrentlyCheckedOut.TabIndex = 3;
             lblCurrentlyCheckedOut.Text = "Currently Checked Out";
             // 
-            // lblUserFullName
+            // lblUserName
             // 
-            lblUserFullName.AutoSize = true;
-            lblUserFullName.Font = new Font("Verdana", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblUserFullName.ForeColor = SystemColors.ControlLightLight;
-            lblUserFullName.Location = new Point(9, 34);
-            lblUserFullName.Name = "lblUserFullName";
-            lblUserFullName.Size = new Size(110, 25);
-            lblUserFullName.TabIndex = 2;
-            lblUserFullName.Text = "John Doe";
+            lblUserName.AutoSize = true;
+            lblUserName.Font = new Font("Verdana", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblUserName.ForeColor = SystemColors.ControlLightLight;
+            lblUserName.Location = new Point(9, 15);
+            lblUserName.Name = "lblUserName";
+            lblUserName.Size = new Size(117, 25);
+            lblUserName.TabIndex = 2;
+            lblUserName.Text = "username";
             // 
-            // lblUsername
+            // btnLogOut
             // 
-            lblUsername.AutoSize = true;
-            lblUsername.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblUsername.ForeColor = SystemColors.ControlLightLight;
-            lblUsername.Location = new Point(9, 10);
-            lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(59, 15);
-            lblUsername.TabIndex = 1;
-            lblUsername.Text = "username";
-            // 
-            // button2
-            // 
-            button2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.Location = new Point(652, 6);
-            button2.Name = "button2";
-            button2.Size = new Size(116, 23);
-            button2.TabIndex = 0;
-            button2.Text = "Log Out";
-            button2.UseVisualStyleBackColor = true;
+            btnLogOut.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnLogOut.Location = new Point(652, 6);
+            btnLogOut.Name = "btnLogOut";
+            btnLogOut.Size = new Size(116, 23);
+            btnLogOut.TabIndex = 0;
+            btnLogOut.Text = "Log Out";
+            btnLogOut.UseVisualStyleBackColor = true;
+            btnLogOut.Click += btnLogOut_Click;
             // 
             // PlaceholderButton
             // 
@@ -404,8 +463,8 @@
         private TabPage tabAccount;
         private Button PlaceholderButton;
         private Label lblUsername;
-        private Button button2;
-        private Label lblUserFullName;
+        private Button btnLogOut;
+        private Label lblUserName;
         private Label lblCurrentlyCheckedOut;
         private ListBox lbxPrevCheckedOut;
         private ListBox lbxCurrentlyCheckedOut;
@@ -423,5 +482,11 @@
         private Button btnAddToCart;
         private ListBox lbxCart;
         private Label lblItemInfoCart;
+        private Button btnLogin;
+        private Button btnCreateUser;
+        private TextBox tbxPassword;
+        private TextBox tbxUsername;
+        private Label lblPassword;
+        private Label lblLoginUsername;
     }
 }

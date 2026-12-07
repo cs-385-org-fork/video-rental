@@ -9,18 +9,16 @@ namespace video_rental {
         public string UserName { get; set; }
         public string Pword { get; set; }
         public bool Admin { get; set; }
-        public string Name { get; set; }
 
         public User() { // default constructor
             ID = -1;
             Admin = false;
         }
-        public User(string uname, string pass, bool ad, string nm) {
+        public User(string uname, string pass, bool ad) {
             ID = -1;
             UserName = uname;
             Pword = pass;
             Admin = ad;
-            Name = nm;
         }
 
     }

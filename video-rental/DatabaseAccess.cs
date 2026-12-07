@@ -63,7 +63,7 @@ namespace video_rental {
                     command.CommandText = (" CREATE TABLE IF NOT EXISTS VideoGames( ID INTEGER PRIMARY KEY AUTOINCREMENT, ItemID INTEGER, Title TEXT NOT NULL, Year INTEGER, ESRBRating CHAR, Platform TEXT, MultiplayerInfo TEXT, AvailableCopies INTEGER NOT NULL, TotalCopies INTEGER NOT NULL ); ");
                     command.ExecuteNonQuery();
 
-                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Users( ID INTEGER PRIMARY KEY AUTOINCREMENT, UserName TEXT NOT NULL, Pword TEXT, Administrator BOOL NOT NULL, Name TEXT  ); "); // may need to add more stuff later
+                    command.CommandText = (" CREATE TABLE IF NOT EXISTS Users( ID INTEGER PRIMARY KEY AUTOINCREMENT, UserName TEXT UNIQUE NOT NULL, Pword TEXT, Administrator BOOL NOT NULL ); "); // may need to add more stuff later
                     command.ExecuteNonQuery();
                 }
             }
@@ -742,19 +742,18 @@ namespace video_rental {
 
 
         // user stuff
-        public int CreateUser(string uname, string pass, bool admin, string name) {
+        public int CreateUser(string uname, string pass, bool admin) {
             try {
                 using (var connection = new SqliteConnection(ConnectionString)) {
                     connection.Open();
 
                     // create user
                     var command = connection.CreateCommand();
-                    command.CommandText = @" INSERT INTO Users(UserName, Pword, Administrator, Name) 
-                                                                VALUES(@uname, @pword, @admin, @name); ";
+                    command.CommandText = @" INSERT INTO Users(UserName, Pword, Administrator) 
+                                                                VALUES(@uname, @pword, @admin); ";
                     command.Parameters.AddWithValue("@uname", uname);
                     command.Parameters.AddWithValue("@pword", pass);
                     command.Parameters.AddWithValue("@admin", admin);
-                    command.Parameters.AddWithValue("@name", name);
                     command.ExecuteNonQuery();
 
                     // get user's ID
@@ -785,16 +784,40 @@ namespace video_rental {
                     command.CommandText = (" SELECT * FROM Users WHERE ID = " + id + "; ");
                     using (var reader = command.ExecuteReader()) {
                         while (reader.Read()) {
-                            user.UserName = reader.GetString(0);
-                            user.Pword = reader.GetString(1);
-                            user.Admin = reader.GetBoolean(2);
-                            user.Name = reader.GetString(3);
+                            user.ID = reader.GetInt32(0);
+                            user.UserName = reader.GetString(1);
+                            user.Pword = reader.GetString(2);
+                            user.Admin = reader.GetBoolean(3);
                         }
                     }
                 }
             }
             catch (Exception ex) {
-                MessageBox.Show("Failed to retrieve video game from database.\t" + ex.Message);
+                MessageBox.Show("Failed to retrieve user information from database.\t" + ex.Message);
+            }
+
+            return user;
+        }
+        public User GetUserByName(string uname) {
+            User user = new User();
+
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT * FROM Users WHERE UserName = '" + uname + "'; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            user.ID = reader.GetInt32(0);
+                            user.UserName = reader.GetString(1);
+                            user.Pword = reader.GetString(2);
+                            user.Admin = reader.GetBoolean(3);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve user information from database.\t" + ex.Message);
             }
 
             return user;
@@ -806,18 +829,17 @@ namespace video_rental {
                 using (var connection = new SqliteConnection(ConnectionString)) {
                     connection.Open();
                     var command = connection.CreateCommand();
-                    command.CommandText = (" SELECT * FROM Users WHERE UserName = '" + uname + "'; ");
+                    command.CommandText = (" SELECT Pword FROM Users WHERE UserName = '" + uname + "'; ");
                     using (var reader = command.ExecuteReader()) {
                         while (reader.Read()) {
-                            pword = reader.GetString(1);
+                            pword = reader.GetString(0);
                         }
                     }
                 }
             }
             catch (Exception ex) {
-                MessageBox.Show("Failed to retrieve video game from database.\t" + ex.Message);
+                MessageBox.Show("Failed to retrieve user information from database.\t" + ex.Message);
             }
-
             return pword;
         }
     }
