@@ -887,7 +887,7 @@ namespace video_rental {
                 return -1;
             }
         }
-        public User GetTransaction(int id) {
+        public Transaction GetTransaction(int id) {
             Transaction trans = new Transaction();
 
             try {

@@ -7,6 +7,7 @@
         private int transactionID;
         private int customerID;
         private int inventoryItemID;
+        private double total;
         private DateTime dateCheckedOut;
         private DateTime dateDue;
         public int TransactionID
@@ -23,6 +24,11 @@
         {
             get { return inventoryItemID; }
             set { inventoryItemID = value; }
+        }
+        public double Total 
+        {
+            get { return total; }
+            set { total = value; }
         }
         public DateTime DateCheckedOut
         {

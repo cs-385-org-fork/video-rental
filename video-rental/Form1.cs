@@ -182,18 +182,28 @@ namespace video_rental {
         private void btnCheckout_Click(object sender, EventArgs e) {
             if (lbxCart.Items.Count != 0) {
                 foreach (var item in lbxCart.Items) {
+                    int currentItemID = -1;
+                    double total = -1.0;
                     if (item is BoxSet currentBoxSet) {
                         currentBoxSet.availableCopies--;
                         dbAccess.UpdateBoxSetCopies(currentBoxSet.ID, currentBoxSet.availableCopies, currentBoxSet.totalCopies);
+                        currentItemID = currentBoxSet.ID;
+                        total = 2.00;
                     }
                     else if (item is Movie currentMovie) {
                         currentMovie.availableCopies--;
                         dbAccess.UpdateMovieCopies(currentMovie.ID, currentMovie.availableCopies, currentMovie.totalCopies);
+                        currentItemID = currentMovie.ID;
+                        total = 3.00;
                     }
                     else if (item is VideoGame currentVideoGame) {
                         currentVideoGame.availableCopies--;
                         dbAccess.UpdateVideoGameCopies(currentVideoGame.ID, currentVideoGame.availableCopies, currentVideoGame.totalCopies);
+                        currentItemID = currentVideoGame.ID;
+                        total = 1.50;
                     }
+
+                    dbAccess.AddTransaction(DateTime.Now, (DateTime.Now + (new System.TimeSpan(7, 0, 0, 0))), total, currentItemID, currentUser);
                 }
             }
             lbxCart.Items.Clear();
