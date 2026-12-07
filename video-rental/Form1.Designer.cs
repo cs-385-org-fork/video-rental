@@ -42,6 +42,7 @@
             lbxCart = new ListBox();
             btnCheckout = new Button();
             tabAccount = new TabPage();
+            btnOpenAdmin = new Button();
             btnLogin = new Button();
             btnCreateUser = new Button();
             tbxPassword = new TextBox();
@@ -54,7 +55,8 @@
             lblCurrentlyCheckedOut = new Label();
             lblUserName = new Label();
             btnLogOut = new Button();
-            PlaceholderButton = new Button();
+            label1 = new Label();
+            label2 = new Label();
             tabControl1.SuspendLayout();
             tabBrowse.SuspendLayout();
             gbxMovies.SuspendLayout();
@@ -274,6 +276,9 @@
             // tabAccount
             // 
             tabAccount.BackColor = SystemColors.HotTrack;
+            tabAccount.Controls.Add(label1);
+            tabAccount.Controls.Add(label2);
+            tabAccount.Controls.Add(btnOpenAdmin);
             tabAccount.Controls.Add(btnLogin);
             tabAccount.Controls.Add(btnCreateUser);
             tabAccount.Controls.Add(tbxPassword);
@@ -293,6 +298,17 @@
             tabAccount.TabIndex = 2;
             tabAccount.Text = "My Account";
             tabAccount.Enter += tabAccount_Enter;
+            // 
+            // btnOpenAdmin
+            // 
+            btnOpenAdmin.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnOpenAdmin.Location = new Point(652, 35);
+            btnOpenAdmin.Name = "btnOpenAdmin";
+            btnOpenAdmin.Size = new Size(116, 23);
+            btnOpenAdmin.TabIndex = 7;
+            btnOpenAdmin.Text = "Open Admin";
+            btnOpenAdmin.UseVisualStyleBackColor = true;
+            btnOpenAdmin.Click += button2_Click;
             // 
             // btnLogin
             // 
@@ -416,15 +432,27 @@
             btnLogOut.UseVisualStyleBackColor = true;
             btnLogOut.Click += btnLogOut_Click;
             // 
-            // PlaceholderButton
+            // label1
             // 
-            PlaceholderButton.Location = new Point(668, 33);
-            PlaceholderButton.Name = "PlaceholderButton";
-            PlaceholderButton.Size = new Size(119, 23);
-            PlaceholderButton.TabIndex = 7;
-            PlaceholderButton.Text = "Open Admin";
-            PlaceholderButton.UseVisualStyleBackColor = true;
-            PlaceholderButton.Click += button2_Click;
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.ControlLightLight;
+            label1.Location = new Point(455, 77);
+            label1.Name = "label1";
+            label1.Size = new Size(272, 21);
+            label1.TabIndex = 14;
+            label1.Text = "Select an item for more information";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = SystemColors.ControlLightLight;
+            label2.Location = new Point(455, 49);
+            label2.Name = "label2";
+            label2.Size = new Size(141, 21);
+            label2.TabIndex = 13;
+            label2.Text = "Item Information";
             // 
             // Form1
             // 
@@ -432,7 +460,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.HotTrack;
             ClientSize = new Size(806, 511);
-            Controls.Add(PlaceholderButton);
             Controls.Add(tabControl1);
             Controls.Add(button1);
             Controls.Add(lblTitle2);
@@ -461,7 +488,7 @@
         private TabControl tabControl1;
         private TabPage tabCart;
         private TabPage tabAccount;
-        private Button PlaceholderButton;
+        private Button btnOpenAdmin;
         private Label lblUsername;
         private Button btnLogOut;
         private Label lblUserName;
@@ -488,5 +515,7 @@
         private TextBox tbxUsername;
         private Label lblPassword;
         private Label lblLoginUsername;
+        private Label label1;
+        private Label label2;
     }
 }

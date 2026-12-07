@@ -36,6 +36,7 @@ namespace video_rental {
             if (currentUser == -1) { // if no user is logged in,
                 lblUserName.Visible = false;
                 btnLogOut.Visible = false;
+                btnOpenAdmin.Visible = false;
                 lblCurrentlyCheckedOut.Visible = false;
                 lbxCurrentlyCheckedOut.Visible = false;
                 lblPrevCheckedOut.Visible = false;
@@ -58,12 +59,16 @@ namespace video_rental {
 
                 lblUserName.Visible = true;
                 btnLogOut.Visible = true;
+                btnOpenAdmin.Visible = false;
                 lblCurrentlyCheckedOut.Visible = true;
                 lbxCurrentlyCheckedOut.Visible = true;
                 lblPrevCheckedOut.Visible = true;
                 lbxPrevCheckedOut.Visible = true;
 
                 lblUserName.Text = dbAccess.GetUser(currentUser).UserName;
+                if (dbAccess.GetUser(currentUser).Admin) { // if the user is an admin,
+                    btnOpenAdmin.Visible = true; // show admin panel button
+                }
             }
         }
 
@@ -104,7 +109,8 @@ namespace video_rental {
         }
 
         private void btnLogOut_Click(object sender, EventArgs e) {
-
+            currentUser = -1;
+            tabAccount_Enter(sender, e); // refresh My Account tab
         }
 
         private void lbxMovies_SelectedIndexChanged(object sender, EventArgs e) {

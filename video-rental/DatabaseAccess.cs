@@ -755,6 +755,7 @@ namespace video_rental {
                     command.Parameters.AddWithValue("@pword", pass);
                     command.Parameters.AddWithValue("@admin", admin);
                     command.ExecuteNonQuery();
+                    MessageBox.Show("User \"" + uname + "\" has been created!");
 
                     // get user's ID
                     int uID = -1;
