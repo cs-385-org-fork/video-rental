@@ -203,7 +203,7 @@ namespace video_rental {
                         total = 1.50;
                     }
 
-                    dbAccess.AddTransaction(DateTime.Now, (DateTime.Now + (new System.TimeSpan(7, 0, 0, 0))), total, currentItemID, currentUser);
+                    dbAccess.AddTransaction(DateTime.Now, (DateTime.Now + (new System.TimeSpan(7, 0, 0, 0))), total, currentItemID, currentUser, false);
                 }
             }
             lbxCart.Items.Clear();

@@ -10,6 +10,7 @@
         private double total;
         private DateTime dateCheckedOut;
         private DateTime dateDue;
+        private bool returned;
         public int TransactionID
         {
             get { return transactionID; }
@@ -39,6 +40,11 @@
         {
             get { return dateDue; }
             set { dateDue = value; }
+        }
+        public bool Returned 
+        { 
+            get { return returned; } 
+            set { returned = value; } 
         }
     }
 }

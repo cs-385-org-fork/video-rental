@@ -851,15 +851,15 @@ namespace video_rental {
 
 
         // transaction stuff
-        public int AddTransaction(DateTime date, DateTime dueDate, double total, int itemID, int custID) {
+        public int AddTransaction(DateTime date, DateTime dueDate, double total, int itemID, int custID, bool returned) {
             try {
                 using (var connection = new SqliteConnection(ConnectionString)) {
                     connection.Open();
 
                     // create user
                     var command = connection.CreateCommand();
-                    command.CommandText = @" INSERT INTO Transactions(Date, DueDate, Total, ItemID, CustomerID) 
-                                                                VALUES(@date, @dueDate, @total, @itemID, @custID); ";
+                    command.CommandText = @" INSERT INTO Transactions(Date, DueDate, Total, ItemID, CustomerID, Returned) 
+                                                                VALUES(@date, @dueDate, @total, @itemID, @custID, @returned); ";
                     string dateStr = ( date.ToShortDateString() + date.ToShortTimeString() );
                     string dueDateStr = ( dueDate.ToShortDateString() + dueDate.ToShortTimeString() );
                     command.Parameters.AddWithValue("@date", dateStr);
@@ -867,6 +867,7 @@ namespace video_rental {
                     command.Parameters.AddWithValue("@total", total);
                     command.Parameters.AddWithValue("@itemID", itemID);
                     command.Parameters.AddWithValue("@custID", custID);
+                    command.Parameters.AddWithValue("@returned", returned);
                     command.ExecuteNonQuery();
 
                     // get user's ID
@@ -883,7 +884,7 @@ namespace video_rental {
                 }
             }
             catch (Exception ex) {
-                MessageBox.Show("Failed to transaction to database.\t" + ex.Message);
+                MessageBox.Show("Failed to add transaction to database.\t" + ex.Message);
                 return -1;
             }
         }
@@ -906,6 +907,7 @@ namespace video_rental {
                             trans.DateDue = dateDue;
                             trans.InventoryItemID = reader.GetInt32(3);
                             trans.CustomerID = reader.GetInt32(4);
+                            trans.Returned = reader.GetBoolean(5);
                         }
                     }
                 }
@@ -915,6 +917,57 @@ namespace video_rental {
             }
 
             return trans;
+        }
+        public void ReturnItem(int transID) {
+            bool returned = false;
+            try {
+                using (var connection = new SqliteConnection(ConnectionString)) {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = (" SELECT Returned FROM Transactions WHERE ID = " + transID + "; ");
+                    using (var reader = command.ExecuteReader()) {
+                        while (reader.Read()) {
+                            returned = reader.GetBoolean(0);
+                        }
+                    }
+
+                    if (returned) {
+                        command.CommandText = ("UPDATE Transactions SET Returned = @returned, WHERE ID = " + transID + "; ");
+                        command.Parameters.AddWithValue("@returned", returned);
+                    }
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Failed to retrieve transaction from database.\t" + ex.Message);
+            }
+        }
+        public List<Transaction> GetCustomerCurrentTransactions(int custID) {
+            List<Transaction> transactions = new List<Transaction>();
+
+            //try {
+            //    using (var connection = new SqliteConnection(ConnectionString)) {
+            //        connection.Open();
+            //        var command = connection.CreateCommand();
+            //        command.CommandText = (" SELECT * FROM Transactions WHERE CustomerID = " + custID + " AND Returned = false; ");
+            //        using (var reader = command.ExecuteReader()) {
+            //            while (reader.Read()) {
+                            
+            //            }
+            //        }
+            //    }
+            //}
+            //catch (Exception ex) {
+            //    MessageBox.Show("Failed to retrieve transaction from database.\t" + ex.Message);
+            //}
+
+            return transactions;
+        }
+        public List<Transaction> GetCustomerReturnedTransactions(int custID) {
+            List<Transaction> transactions = new List<Transaction>();
+
+
+
+            return transactions;
         }
     }
 }
