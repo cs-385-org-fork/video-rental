@@ -42,7 +42,6 @@
             lbxCart = new ListBox();
             btnCheckout = new Button();
             tabAccount = new TabPage();
-            btnReturnItem = new Button();
             lblAccItemInfo = new Label();
             lblAccItemInfoTitle = new Label();
             btnOpenAdmin = new Button();
@@ -278,7 +277,6 @@
             // tabAccount
             // 
             tabAccount.BackColor = SystemColors.HotTrack;
-            tabAccount.Controls.Add(btnReturnItem);
             tabAccount.Controls.Add(lblAccItemInfo);
             tabAccount.Controls.Add(lblAccItemInfoTitle);
             tabAccount.Controls.Add(btnOpenAdmin);
@@ -301,17 +299,6 @@
             tabAccount.TabIndex = 2;
             tabAccount.Text = "My Account";
             tabAccount.Enter += tabAccount_Enter;
-            // 
-            // btnReturnItem
-            // 
-            btnReturnItem.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnReturnItem.Location = new Point(648, 371);
-            btnReturnItem.Name = "btnReturnItem";
-            btnReturnItem.Size = new Size(120, 35);
-            btnReturnItem.TabIndex = 15;
-            btnReturnItem.Text = "Return Item";
-            btnReturnItem.UseVisualStyleBackColor = true;
-            btnReturnItem.Click += btnReturnItem_Click;
             // 
             // lblAccItemInfo
             // 
@@ -534,6 +521,5 @@
         private Label lblLoginUsername;
         private Label lblAccItemInfo;
         private Label lblAccItemInfoTitle;
-        private Button btnReturnItem;
     }
 }
