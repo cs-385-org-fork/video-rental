@@ -968,8 +968,7 @@ namespace video_rental {
                     }
 
                     if (returned == false) {
-                        command.CommandText = ("UPDATE Transactions SET Returned = @returned, WHERE ID = " + transID + "; ");
-                        command.Parameters.AddWithValue("@returned", true);
+                        command.CommandText = ("UPDATE Transactions SET Returned = " + true + ", WHERE ID = " + transID + "; ");
                         MessageBox.Show("The item has been returned!");
                     }
                 }
