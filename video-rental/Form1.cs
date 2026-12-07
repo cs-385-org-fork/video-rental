@@ -41,11 +41,10 @@ namespace video_rental {
                 btnOpenAdmin.Visible = false;
                 lblCurrentlyCheckedOut.Visible = false;
                 lbxCurrentlyCheckedOut.Visible = false;
-                lblPrevCheckedOut.Visible = false;
-                lbxPrevCheckedOut.Visible = false;
+
                 lblAccItemInfo.Visible = false;
                 lblAccItemInfoTitle.Visible = false;
-                btnReturnItem.Visible = false;
+
 
                 lblLoginUsername.Visible = true;
                 tbxUsername.Visible = true;
@@ -67,11 +66,9 @@ namespace video_rental {
                 btnOpenAdmin.Visible = false;
                 lblCurrentlyCheckedOut.Visible = true;
                 lbxCurrentlyCheckedOut.Visible = true;
-                lblPrevCheckedOut.Visible = true;
-                lbxPrevCheckedOut.Visible = true;
+
+
                 lblAccItemInfo.Visible = true;
-                lblAccItemInfoTitle.Visible = true;
-                btnReturnItem.Visible = true;
 
                 lblUserName.Text = dbAccess.GetUser(currentUser).UserName;
                 if (dbAccess.GetUser(currentUser).Admin) { // if the user is an admin,
@@ -100,27 +97,7 @@ namespace video_rental {
                     }
                 }
 
-                // refresh lbxPrevCheckedOut
-                List<Transaction> prevCheckedOut = dbAccess.GetCustomerReturnedTransactions(currentUser);
-                if (prevCheckedOut.Count != 0) {
-                    lbxPrevCheckedOut.Items.Clear();
-                    foreach (var trans in prevCheckedOut) {
-                        switch (dbAccess.GetItemType(trans.InventoryItemID)) {
-                            case (MediaType.Movie):
-                                Movie mov = dbAccess.GetMovieByItem(trans.InventoryItemID);
-                                lbxPrevCheckedOut.Items.Add(mov.Title + "    " + trans.DateCheckedOut.ToShortDateString());
-                                break;
-                            case (MediaType.BoxSet):
-                                BoxSet box = dbAccess.GetBoxSetByItem(trans.InventoryItemID);
-                                lbxPrevCheckedOut.Items.Add(box.Title + "    " + trans.DateCheckedOut.ToShortDateString());
-                                break;
-                            case (MediaType.VideoGame):
-                                VideoGame game = dbAccess.GetVideoGameByItem(trans.InventoryItemID);
-                                lbxPrevCheckedOut.Items.Add(game.Title + "    " + trans.DateCheckedOut.ToShortDateString());
-                                break;
-                        }
-                    }
-                }
+              
             }
         }
 
@@ -145,21 +122,6 @@ namespace video_rental {
 
         private void lbxPrevCheckedOut_Click(object sender, EventArgs e) {
             List<Transaction> prevCheckedOut = dbAccess.GetCustomerReturnedTransactions(currentUser);
-            if (lbxPrevCheckedOut.SelectedIndex != -1) {
-                int itemID = prevCheckedOut[lbxPrevCheckedOut.SelectedIndex].InventoryItemID;
-                if (dbAccess.GetItemType(itemID) == MediaType.VideoGame) {
-                    VideoGame game = dbAccess.GetVideoGameByItem(itemID);
-                    lblAccItemInfo.Text = "Type: Video Game \nTitle: " + game.Title + "\nESRB Rating: " + game.Rating.ToString() + "\nRelease Year: " + game.ReleaseYear + "\nPlatform: " + game.platform + "\nMultiplayer: " + game.multiplayerInfo + "\n\nDate Checked Out: " + prevCheckedOut[lbxPrevCheckedOut.SelectedIndex].DateCheckedOut.ToShortDateString() + "\nDate Due: " + prevCheckedOut[lbxPrevCheckedOut.SelectedIndex].DateDue.ToShortDateString();
-                }
-                else if (dbAccess.GetItemType(itemID) == MediaType.BoxSet) {
-                    BoxSet box = dbAccess.GetBoxSetByItem(itemID);
-                    lblAccItemInfo.Text = "Type: Show \nTitle: " + box.Title + "\nRating: " + box.Rating.ToString() + "\nRelease Year: " + box.ReleaseYear + "\nSeasons: " + box.seasons + "\nDiscs: " + box.discsIncluded + "\nFormat: " + box.format + "\n\nDate Checked Out: " + prevCheckedOut[lbxPrevCheckedOut.SelectedIndex].DateCheckedOut.ToShortDateString() + "\nDate Due: " + prevCheckedOut[lbxPrevCheckedOut.SelectedIndex].DateDue.ToShortDateString();
-                }
-                else if (dbAccess.GetItemType(itemID) == MediaType.Movie) {
-                    Movie mov = dbAccess.GetMovieByItem(itemID);
-                    lblAccItemInfo.Text = "Type: Movie \nTitle: " + mov.Title + "\nRating: " + mov.Rating + "\nRelease Year: " + mov.ReleaseYear + "\nLength: " + mov.Length + " minutes. \nFormat: " + mov.format + "\n\nDate Checked Out: " + prevCheckedOut[lbxPrevCheckedOut.SelectedIndex].DateCheckedOut.ToShortDateString() + "\nDate Due: " + prevCheckedOut[lbxPrevCheckedOut.SelectedIndex].DateDue.ToShortDateString();
-                }
-            }
         }
 
         private void btnReturnItem_Click(object sender, EventArgs e) {

@@ -51,13 +51,10 @@
             tbxUsername = new TextBox();
             lblPassword = new Label();
             lblLoginUsername = new Label();
-            lblPrevCheckedOut = new Label();
-            lbxPrevCheckedOut = new ListBox();
             lbxCurrentlyCheckedOut = new ListBox();
             lblCurrentlyCheckedOut = new Label();
             lblUserName = new Label();
             btnLogOut = new Button();
-            btnReturnItem = new Button();
             tabControl1.SuspendLayout();
             tabBrowse.SuspendLayout();
             gbxMovies.SuspendLayout();
@@ -278,7 +275,6 @@
             // tabAccount
             // 
             tabAccount.BackColor = SystemColors.HotTrack;
-            tabAccount.Controls.Add(btnReturnItem);
             tabAccount.Controls.Add(lblAccItemInfo);
             tabAccount.Controls.Add(lblAccItemInfoTitle);
             tabAccount.Controls.Add(btnOpenAdmin);
@@ -288,8 +284,6 @@
             tabAccount.Controls.Add(tbxUsername);
             tabAccount.Controls.Add(lblPassword);
             tabAccount.Controls.Add(lblLoginUsername);
-            tabAccount.Controls.Add(lblPrevCheckedOut);
-            tabAccount.Controls.Add(lbxPrevCheckedOut);
             tabAccount.Controls.Add(lbxCurrentlyCheckedOut);
             tabAccount.Controls.Add(lblCurrentlyCheckedOut);
             tabAccount.Controls.Add(lblUserName);
@@ -396,27 +390,6 @@
             lblLoginUsername.TabIndex = 7;
             lblLoginUsername.Text = "Username";
             // 
-            // lblPrevCheckedOut
-            // 
-            lblPrevCheckedOut.AutoSize = true;
-            lblPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPrevCheckedOut.ForeColor = SystemColors.ControlLightLight;
-            lblPrevCheckedOut.Location = new Point(9, 228);
-            lblPrevCheckedOut.Name = "lblPrevCheckedOut";
-            lblPrevCheckedOut.Size = new Size(191, 21);
-            lblPrevCheckedOut.TabIndex = 6;
-            lblPrevCheckedOut.Text = "Previously Checked Out";
-            // 
-            // lbxPrevCheckedOut
-            // 
-            lbxPrevCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbxPrevCheckedOut.FormattingEnabled = true;
-            lbxPrevCheckedOut.Location = new Point(6, 252);
-            lbxPrevCheckedOut.Name = "lbxPrevCheckedOut";
-            lbxPrevCheckedOut.Size = new Size(420, 151);
-            lbxPrevCheckedOut.TabIndex = 5;
-            lbxPrevCheckedOut.Click += lbxPrevCheckedOut_Click;
-            // 
             // lbxCurrentlyCheckedOut
             // 
             lbxCurrentlyCheckedOut.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -460,17 +433,6 @@
             btnLogOut.UseVisualStyleBackColor = true;
             btnLogOut.Click += btnLogOut_Click;
             // 
-            // btnReturnItem
-            // 
-            btnReturnItem.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnReturnItem.Location = new Point(648, 368);
-            btnReturnItem.Name = "btnReturnItem";
-            btnReturnItem.Size = new Size(120, 35);
-            btnReturnItem.TabIndex = 15;
-            btnReturnItem.Text = "Return Item";
-            btnReturnItem.UseVisualStyleBackColor = true;
-            btnReturnItem.Click += btnReturnItem_Click;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -510,9 +472,7 @@
         private Button btnLogOut;
         private Label lblUserName;
         private Label lblCurrentlyCheckedOut;
-        private ListBox lbxPrevCheckedOut;
         private ListBox lbxCurrentlyCheckedOut;
-        private Label lblPrevCheckedOut;
         private Button btnCheckout;
         private TabPage tabBrowse;
         private Label lblItemInfo1;
@@ -534,6 +494,5 @@
         private Label lblLoginUsername;
         private Label lblAccItemInfo;
         private Label lblAccItemInfoTitle;
-        private Button btnReturnItem;
     }
 }
